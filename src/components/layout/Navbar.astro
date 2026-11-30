@@ -21,10 +21,10 @@ const isProjectActive = currentPath.includes('/project');
 ---
 
 <header class="sticky top-0 z-40 w-full bg-[var(--background)] border-b-2 border-[var(--border)]">
-  <div class="brutal-container flex h-16 md:h-[72px] items-center justify-between gap-4">
+  <div class="brutal-container flex h-16 md:h-[72px] items-center justify-between gap-2 sm:gap-4">
     <!-- Brand -->
-    <a href={homeHref} class="flex items-center gap-3 group shrink-0">
-      <div class="w-10 h-10 border-2 border-[var(--border)] rounded-[var(--radius)] bg-[var(--surface)] shadow-[var(--shadow-sm)] overflow-hidden flex items-center justify-center">
+    <a href={homeHref} class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+      <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 border-2 border-[var(--border)] rounded-[var(--radius)] bg-[var(--surface)] shadow-[var(--shadow-sm)] overflow-hidden flex items-center justify-center">
         <img
           src={withBase(SITE_AUTHOR.logo)}
           alt={`${SITE_AUTHOR.name} Logo`}
@@ -33,11 +33,11 @@ const isProjectActive = currentPath.includes('/project');
           class="w-full h-full object-contain"
         />
       </div>
-      <div class="hidden sm:flex flex-col">
-        <span class="font-display font-bold text-base md:text-lg leading-none tracking-tight group-hover:text-[var(--link)] transition-colors">
+      <div class="flex flex-col min-w-0">
+        <span class="font-display font-bold text-sm sm:text-base md:text-lg leading-none tracking-tight truncate group-hover:text-[var(--link)] transition-colors">
           {SITE_AUTHOR.name}
         </span>
-        <span class="font-mono text-[11px] text-[var(--muted)] mt-0.5">
+        <span class="hidden sm:block font-mono text-[11px] text-[var(--muted)] mt-0.5 truncate">
           {SITE_AUTHOR.handle} · DFIR &amp; Full-Stack
         </span>
       </div>

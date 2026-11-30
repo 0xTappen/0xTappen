@@ -4,11 +4,11 @@ import { routeUrl, withBase } from '../lib/urls';
 import Icon from '../components/ui/Icon.astro';
 ---
 
-<section id="home" class="py-12 md:py-20 lg:py-24 border-b-2 border-[var(--border)]">
+<section id="home" class="py-8 sm:py-14 md:py-20 lg:py-24 border-b-2 border-[var(--border)]">
   <div class="brutal-container">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       <!-- Left Column: Editorial Identity -->
-      <div class="lg:col-span-7 space-y-6">
+      <div class="lg:col-span-7 space-y-5 sm:space-y-6">
         <div class="inline-flex flex-wrap items-center gap-2">
           <span class="brutal-badge brutal-badge-secondary font-mono uppercase tracking-wider">
             {SITE_AUTHOR.greeting}
@@ -18,7 +18,7 @@ import Icon from '../components/ui/Icon.astro';
           </span>
         </div>
 
-        <h1 class="font-display font-bold tracking-tighter leading-[0.94] text-[clamp(3.25rem,8vw,6.25rem)] uppercase">
+        <h1 class="font-display font-bold tracking-tighter leading-[0.94] text-[clamp(2.5rem,12vw,6.25rem)] uppercase">
           ERWIN<br />
           WIJAYA<span class="text-[var(--primary)]">.</span>
         </h1>
@@ -27,7 +27,7 @@ import Icon from '../components/ui/Icon.astro';
           {SITE_AUTHOR.roles.map((role, idx) => (
             <li
               class:list={[
-                'brutal-badge text-xs sm:text-sm py-1.5 px-3',
+                'brutal-badge text-xs sm:text-sm py-1 sm:py-1.5 px-2.5 sm:px-3',
                 idx === 0 ? 'brutal-badge-primary' : '',
               ]}
             >
@@ -36,24 +36,24 @@ import Icon from '../components/ui/Icon.astro';
           ))}
         </ul>
 
-        <p class="text-base sm:text-lg text-[var(--muted)] max-w-xl leading-relaxed">
+        <p class="text-sm sm:text-lg text-[var(--muted)] max-w-xl leading-relaxed">
           {SITE_AUTHOR.bio}
         </p>
 
         <!-- CTAs -->
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a href="#work" class="brutal-button">
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+          <a href="#work" class="brutal-button flex-1 sm:flex-initial">
             <span>Explore Work</span>
             <Icon name="arrow-right" size={18} />
           </a>
-          <a href={routeUrl('/blog')} class="brutal-button brutal-button-secondary">
+          <a href={routeUrl('/blog')} class="brutal-button brutal-button-secondary flex-1 sm:flex-initial">
             <Icon name="book-open" size={18} />
             <span>Read Writeups</span>
           </a>
         </div>
 
         <!-- Social Links -->
-        <div class="flex flex-wrap items-center gap-3 pt-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 pt-2">
           <span class="font-mono text-xs uppercase tracking-wider text-[var(--muted)] mr-1">
             Connect:
           </span>
@@ -62,9 +62,9 @@ import Icon from '../components/ui/Icon.astro';
               href={link.href}
               target={link.external ? '_blank' : undefined}
               rel={link.external ? 'noopener noreferrer' : undefined}
-              class="inline-flex items-center gap-2 px-3 py-2 min-h-[40px] bg-[var(--surface)] border-2 border-[var(--border)] rounded-[var(--radius)] shadow-[var(--shadow-sm)] hover:bg-[var(--surface-alt)] text-sm font-semibold transition-colors"
+              class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] bg-[var(--surface)] border-2 border-[var(--border)] rounded-[var(--radius)] shadow-[var(--shadow-sm)] hover:bg-[var(--surface-alt)] text-xs sm:text-sm font-semibold transition-colors"
             >
-              <Icon name={link.icon} size={16} />
+              <Icon name={link.icon} size={15} />
               <span>{link.label}</span>
             </a>
           ))}
@@ -73,7 +73,7 @@ import Icon from '../components/ui/Icon.astro';
 
       <!-- Right Column: Offset Framed Portrait -->
       <div class="lg:col-span-5 flex justify-center lg:justify-end">
-        <div class="relative w-full max-w-[340px] sm:max-w-[380px]">
+        <div class="relative w-[calc(100%-12px)] max-w-[290px] sm:max-w-[380px] mr-3 mb-3 sm:mr-4 sm:mb-4">
           <!-- Orange backing panel -->
           <div
             class="absolute inset-0 translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 bg-[var(--primary)] border-2 border-[var(--border)] rounded-[var(--radius)]"

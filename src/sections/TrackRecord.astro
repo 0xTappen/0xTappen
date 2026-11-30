@@ -7,7 +7,7 @@ import Icon from '../components/ui/Icon.astro';
 const topAchievements = ACHIEVEMENTS_DATA.slice(0, 6);
 ---
 
-<section id="track-record" class="py-14 md:py-20 border-t-2 border-[var(--border)]">
+<section id="track-record" class="py-10 md:py-18 border-t-2 border-[var(--border)]">
   <div class="brutal-container">
     <SectionHeading
       index="03 / TRACK RECORD"
@@ -16,14 +16,14 @@ const topAchievements = ACHIEVEMENTS_DATA.slice(0, 6);
     />
 
     <!-- Tab Switcher -->
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-      <div class="inline-flex flex-wrap gap-2" role="tablist" aria-label="Track record view">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+      <div class="flex flex-wrap gap-2 w-full sm:w-auto" role="tablist" aria-label="Track record view">
         <button
           type="button"
           role="tab"
           data-tr-tab="experience"
           aria-selected="true"
-          class="tr-tab brutal-button brutal-button-sm"
+          class="tr-tab brutal-button brutal-button-sm flex-1 sm:flex-initial"
         >
           <Icon name="briefcase" size={15} />
           <span>Experience ({WORK_EXPERIENCE_DATA.length})</span>
@@ -33,23 +33,23 @@ const topAchievements = ACHIEVEMENTS_DATA.slice(0, 6);
           role="tab"
           data-tr-tab="achievements"
           aria-selected="false"
-          class="tr-tab brutal-button brutal-button-secondary brutal-button-sm"
+          class="tr-tab brutal-button brutal-button-secondary brutal-button-sm flex-1 sm:flex-initial"
         >
           <Icon name="trophy" size={15} />
-          <span>Honors &amp; Awards ({ACHIEVEMENTS_DATA.length})</span>
+          <span>Awards ({ACHIEVEMENTS_DATA.length})</span>
         </button>
       </div>
 
-      <a href={routeUrl('/achievements')} class="brutal-link text-sm inline-flex items-center gap-1">
+      <a href={routeUrl('/achievements')} class="brutal-link text-sm inline-flex items-center gap-1 self-start sm:self-auto">
         <span>All {ACHIEVEMENTS_DATA.length} Awards</span>
         <Icon name="arrow-right" size={14} />
       </a>
     </div>
 
     <!-- Panel 1: Experience -->
-    <div id="tr-panel-experience" role="tabpanel" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div id="tr-panel-experience" role="tabpanel" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
       {WORK_EXPERIENCE_DATA.map((item) => (
-        <article class="brutal-card p-5 space-y-2 bg-[var(--surface)]">
+        <article class="brutal-card p-4 sm:p-5 space-y-2 bg-[var(--surface)]">
           <span class="brutal-badge brutal-badge-secondary font-mono font-bold">
             {item.year}
           </span>

@@ -10,8 +10,8 @@ const allPosts = await getPublishedPosts();
 const latestPosts = allPosts.slice(0, 3);
 ---
 
-<section id="work" class="py-14 md:py-20 border-t-2 border-[var(--border)] bg-[var(--surface-alt)]">
-  <div class="brutal-container space-y-14">
+<section id="work" class="py-10 md:py-18 border-t-2 border-[var(--border)] bg-[var(--surface-alt)]">
+  <div class="brutal-container space-y-10 sm:space-y-14">
     <!-- Zone A: Featured Projects -->
     <div>
       <SectionHeading
@@ -20,12 +20,12 @@ const latestPosts = allPosts.slice(0, 3);
         subtitle="Featured builds across full-stack web, CMS, and security tooling."
       />
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
         {featuredProjects.map((project, idx) => (
-          <article class="brutal-card brutal-card-interactive p-6 flex flex-col justify-between gap-4">
-            <div class="space-y-3">
+          <article class="brutal-card brutal-card-interactive p-4 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5 sm:space-y-3">
               <div class="flex items-center justify-between gap-3">
-                <span class="font-mono text-xl font-bold text-[var(--link)]">
+                <span class="font-mono text-lg sm:text-xl font-bold text-[var(--link)]">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <div class="flex flex-wrap justify-end gap-1.5">
@@ -34,7 +34,7 @@ const latestPosts = allPosts.slice(0, 3);
                   ))}
                 </div>
               </div>
-              <h3 class="font-display font-bold text-xl sm:text-2xl">{project.title}</h3>
+              <h3 class="font-display font-bold text-lg sm:text-2xl">{project.title}</h3>
               <p class="text-sm text-[var(--muted)] leading-relaxed">{project.description}</p>
             </div>
 
@@ -65,8 +65,8 @@ const latestPosts = allPosts.slice(0, 3);
         ))}
       </div>
 
-      <div class="mt-6 flex justify-end">
-        <a href={routeUrl('/project')} class="brutal-button brutal-button-sm">
+      <div class="mt-5 sm:mt-6 flex justify-end">
+        <a href={routeUrl('/project')} class="brutal-button brutal-button-sm w-full sm:w-auto">
           <span>View All Projects ({PROJECTS.length})</span>
           <Icon name="arrow-right" size={16} />
         </a>
@@ -74,8 +74,8 @@ const latestPosts = allPosts.slice(0, 3);
     </div>
 
     <!-- Zone B: Latest Writeups (Compact Editorial Rows) -->
-    <div class="pt-10 border-t-2 border-[var(--border)]">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+    <div class="pt-8 sm:pt-10 border-t-2 border-[var(--border)]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
         <div>
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-[var(--link)]">
             LATEST WRITEUPS
@@ -100,11 +100,11 @@ const latestPosts = allPosts.slice(0, 3);
                 <span>·</span>
                 <span>{estimateReadingTime(post.body)}</span>
               </div>
-              <h4 class="font-display font-bold text-lg sm:text-xl leading-snug truncate">
+              <h4 class="font-display font-bold text-base sm:text-xl leading-snug line-clamp-2 sm:truncate">
                 {post.data.title}
               </h4>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
               {post.data.tags.slice(0, 2).map((tag) => (
                 <span class="brutal-badge">#{tag}</span>
               ))}

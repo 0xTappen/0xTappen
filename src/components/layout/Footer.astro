@@ -4,11 +4,11 @@ import { routeUrl } from '../../lib/urls';
 import Icon from '../ui/Icon.astro';
 ---
 
-<footer class="border-t-2 border-[var(--border)] bg-[var(--surface-alt)] mt-20">
-  <div class="brutal-container py-12 md:py-16">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+<footer class="border-t-2 border-[var(--border)] bg-[var(--surface-alt)] mt-12 md:mt-20">
+  <div class="brutal-container py-10 md:py-16">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10">
       <!-- Column 1: Identity -->
-      <div class="space-y-4">
+      <div class="col-span-2 lg:col-span-1 space-y-4">
         <div class="inline-flex items-center gap-2">
           <span class="brutal-badge brutal-badge-primary font-mono">{SITE_AUTHOR.handle}</span>
           <span class="font-display font-bold text-xl">{SITE_AUTHOR.name}</span>
@@ -89,7 +89,7 @@ import Icon from '../ui/Icon.astro';
     </div>
 
     <div class="mt-10 pt-6 border-t-2 border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-      <p class="text-[var(--muted)] font-mono text-xs sm:text-sm">
+      <p class="text-[var(--muted)] font-mono text-xs sm:text-sm text-center sm:text-left">
         © {new Date().getFullYear()} {SITE_AUTHOR.name}. Designed &amp; Built by {SITE_AUTHOR.name} · Built with Astro.
       </p>
       <a

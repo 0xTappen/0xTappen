@@ -4,7 +4,7 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import Icon from '../components/ui/Icon.astro';
 ---
 
-<section id="profile" class="py-14 md:py-20">
+<section id="profile" class="py-10 md:py-18">
   <div class="brutal-container">
     <SectionHeading
       index="01 / PROFILE & TOOLKIT"
@@ -12,15 +12,15 @@ import Icon from '../components/ui/Icon.astro';
       subtitle="DFIR practitioner, CTF mentor, and full-stack software engineer."
     />
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
       <!-- Left 7 cols: Bio + Education -->
-      <div class="lg:col-span-7 space-y-6">
-        <div class="brutal-card p-6 sm:p-7 space-y-4">
+      <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+        <div class="brutal-card p-4 sm:p-7 space-y-3.5 sm:space-y-4">
           <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--link)]">
             <Icon name="shield" size={15} />
             <span>Profile Summary</span>
           </div>
-          <div class="space-y-3.5 text-base leading-relaxed text-justify">
+          <div class="space-y-3 text-sm sm:text-base leading-relaxed text-left sm:text-justify">
             {PROFILE_SUMMARY.map((paragraph) => (
               <p>{paragraph}</p>
             ))}
@@ -29,7 +29,7 @@ import Icon from '../components/ui/Icon.astro';
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {EDUCATION_DATA.map((edu) => (
-            <div class="brutal-card-alt p-5 space-y-1.5">
+            <div class="brutal-card-alt p-4 sm:p-5 space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-xs font-bold text-[var(--link)]">{edu.year}</span>
                 <Icon name="graduation-cap" size={16} />
@@ -42,7 +42,7 @@ import Icon from '../components/ui/Icon.astro';
       </div>
 
       <!-- Right 5 cols: Compact Core Toolkit -->
-      <div class="lg:col-span-5 brutal-card p-6 space-y-5">
+      <div class="lg:col-span-5 brutal-card p-4 sm:p-6 space-y-5">
         <div class="flex items-center justify-between border-b-2 border-[var(--border)] pb-3">
           <h3 class="font-display font-bold text-xl">Core Toolkit</h3>
           <span class="font-mono text-xs text-[var(--muted)]">Web · Mobile · Infra</span>
