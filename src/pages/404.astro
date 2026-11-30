@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { routeUrl } from '../lib/urls';
+import Icon from '../components/ui/Icon.astro';
+---
+
+<BaseLayout
+  title="404 — Page Not Found"
+  description="The requested page could not be found."
+  path="/404.html"
+  noindex={true}
+>
+  <section class="py-20 md:py-28">
+    <div class="brutal-container">
+      <div class="brutal-card p-8 sm:p-12 max-w-2xl mx-auto text-center space-y-6">
+        <span class="brutal-badge brutal-badge-primary font-mono text-sm">
+          ERROR 404
+        </span>
+        <h1 class="font-display font-bold text-5xl sm:text-7xl tracking-tight">
+          Page Not Found
+        </h1>
+        <p class="text-base sm:text-lg text-[var(--muted)]">
+          The page or writeup you are looking for does not exist or has moved.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href={routeUrl('/')} class="brutal-button">
+            <Icon name="arrow-left" size={18} />
+            <span>Back Home</span>
+          </a>
+          <a href={routeUrl('/blog')} class="brutal-button brutal-button-secondary">
+            <Icon name="book-open" size={18} />
+            <span>Browse Blog</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

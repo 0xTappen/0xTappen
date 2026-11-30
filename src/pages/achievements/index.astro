@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ACHIEVEMENTS_DATA } from '../../data/portfolio';
+import { routeUrl } from '../../lib/urls';
+import Icon from '../../components/ui/Icon.astro';
+
+const counts = {
+  all: ACHIEVEMENTS_DATA.length,
+  Competition: ACHIEVEMENTS_DATA.filter((a) => a.category === 'Competition').length,
+  'Challenge Author': ACHIEVEMENTS_DATA.filter((a) => a.category === 'Challenge Author').length,
+  Appreciation: ACHIEVEMENTS_DATA.filter((a) => a.category === 'Appreciation').length,
+};
+---
+
+<BaseLayout
+  title="Honors & Awards"
+  description={`All ${ACHIEVEMENTS_DATA.length} honors, CTF awards, challenge authoring, and recognitions by Erwin Wijaya.`}
+  path="/achievements/"
+>
+  <section class="py-12 md:py-16">
+    <div class="brutal-container">
+      <!-- Editorial Masthead -->
+      <header class="mb-8 pb-8 border-b-2 border-[var(--border)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="brutal-badge brutal-badge-primary font-mono">
+              04 / TRACK RECORD
+            </span>
+            <span class="brutal-badge font-mono">
+              {ACHIEVEMENTS_DATA.length} Honors &amp; Awards
+            </span>
+          </div>
+
+          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight">
+            Honors &amp; Awards
+          </h1>
+
+          <p class="text-base sm:text-lg text-[var(--muted)] max-w-2xl leading-relaxed text-justify">
+            Rekam jejak kompetisi cybersecurity &amp; CTF tingkat nasional/internasional, kontribusi
+            sebagai challenge author, serta apresiasi teknis.
+          </p>
+        </div>
+
+        <a href={routeUrl('/')} class="brutal-button brutal-button-secondary brutal-button-sm shrink-0">
+          <Icon name="arrow-left" size={15} />
+          <span>Home</span>
+        </a>
+      </header>
+
+      <!-- Filter Bar -->
+      <div class="brutal-card-alt p-4 mb-8 flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex flex-wrap gap-2" role="tablist" aria-label="Filter achievements by category">
+          <button type="button" role="tab" data-ach-tab="all" aria-selected="true" class="brutal-button brutal-button-sm">
+            All ({counts.all})
+          </button>
+          <button type="button" role="tab" data-ach-tab="Competition" aria-selected="false" class="brutal-button brutal-button-secondary brutal-button-sm">
+            Competition ({counts.Competition})
+          </button>
+          <button type="button" role="tab" data-ach-tab="Challenge Author" aria-selected="false" class="brutal-button brutal-button-secondary brutal-button-sm">
+            Challenge Author ({counts['Challenge Author']})
+          </button>
+          <button type="button" role="tab" data-ach-tab="Appreciation" aria-selected="false" class="brutal-button brutal-button-secondary brutal-button-sm">
+            Appreciation ({counts.Appreciation})
+          </button>
+        </div>
+        <span id="ach-count-info" class="font-mono text-xs text-[var(--muted)]">
+          {counts.all} records
+        </span>
+      </div>
+
+      <!-- Honors Ledger Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {ACHIEVEMENTS_DATA.map((ach) => (
+          <article
+            class="ach-item-card brutal-card p-5 flex flex-col justify-between gap-4 bg-[var(--surface)]"
+            data-ach-category={ach.category}
+          >
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="brutal-badge brutal-badge-secondary font-mono font-bold">
+                  {ach.year}
+                </span>
+                <span class="brutal-badge font-mono">
+                  {ach.category}
+                </span>
+              </div>
+              <h2 class="font-display text-lg font-bold leading-snug">{ach.title}</h2>
+              <p class="text-sm font-semibold text-[var(--link)]">{ach.issuer}</p>
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--muted)] pt-3 border-t-2 border-[var(--border)] text-justify">
+              {ach.detail}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-ach-tab]');
+    const cards = document.querySelectorAll<HTMLElement>('.ach-item-card');
+    const infoEl = document.getElementById('ach-count-info');
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-ach-tab') || 'all';
+        tabs.forEach((t) => {
+          const active = t === btn;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('brutal-button-secondary', !active);
+        });
+        let visible = 0;
+        cards.forEach((card) => {
+          const match = cat === 'all' || card.getAttribute('data-ach-category') === cat;
+          card.classList.toggle('hidden', !match);
+          if (match) visible++;
+        });
+        if (infoEl) infoEl.textContent = `${visible} records`;
+      });
+    });
+  </script>
+</BaseLayout>

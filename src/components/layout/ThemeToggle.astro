@@ -1,0 +1,50 @@
+---
+import Icon from '../ui/Icon.astro';
+---
+
+<div class="inline-flex items-center border-2 border-[var(--border)] rounded-[var(--radius)] bg-[var(--surface)] shadow-[var(--shadow-sm)] p-0.5" role="group" aria-label="Theme preference">
+  <button
+    type="button"
+    data-theme-option="light"
+    class="theme-btn inline-flex items-center justify-center w-9 h-9 rounded-[var(--radius-sm)] transition-colors cursor-pointer"
+    aria-label="Light theme"
+    title="Light theme"
+    aria-pressed="false"
+  >
+    <Icon name="sun" size={16} />
+  </button>
+  <button
+    type="button"
+    data-theme-option="system"
+    class="theme-btn inline-flex items-center justify-center w-9 h-9 rounded-[var(--radius-sm)] transition-colors cursor-pointer"
+    aria-label="System theme"
+    title="System theme"
+    aria-pressed="false"
+  >
+    <Icon name="monitor" size={16} />
+  </button>
+  <button
+    type="button"
+    data-theme-option="dark"
+    class="theme-btn inline-flex items-center justify-center w-9 h-9 rounded-[var(--radius-sm)] transition-colors cursor-pointer"
+    aria-label="Dark theme"
+    title="Dark theme"
+    aria-pressed="false"
+  >
+    <Icon name="moon" size={16} />
+  </button>
+</div>
+
+<style>
+  .theme-btn {
+    color: var(--muted);
+  }
+  .theme-btn:hover {
+    color: var(--foreground);
+    background-color: var(--surface-alt);
+  }
+  .theme-btn[aria-pressed="true"] {
+    background-color: var(--primary);
+    color: var(--on-primary);
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+import { SITE_AUTHOR, SOCIAL_LINKS } from '../../data/portfolio';
+import { routeUrl } from '../../lib/urls';
+import Icon from '../ui/Icon.astro';
+---
+
+<footer class="border-t-2 border-[var(--border)] bg-[var(--surface-alt)] mt-20">
+  <div class="brutal-container py-12 md:py-16">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+      <!-- Column 1: Identity -->
+      <div class="space-y-4">
+        <div class="inline-flex items-center gap-2">
+          <span class="brutal-badge brutal-badge-primary font-mono">{SITE_AUTHOR.handle}</span>
+          <span class="font-display font-bold text-xl">{SITE_AUTHOR.name}</span>
+        </div>
+        <p class="text-sm text-[var(--muted)] leading-relaxed">
+          {SITE_AUTHOR.bio}
+        </p>
+        <div class="flex items-center gap-2.5 pt-1">
+          {SOCIAL_LINKS.map((link) => (
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+              aria-label={link.label}
+              title={link.label}
+              class="inline-flex items-center justify-center w-10 h-10 bg-[var(--surface)] border-2 border-[var(--border)] rounded-[var(--radius)] shadow-[var(--shadow-sm)] hover:bg-[var(--primary)] hover:text-[var(--on-primary)] transition-colors"
+            >
+              <Icon name={link.icon} size={18} />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div class="space-y-3">
+        <h3 class="font-display font-bold text-base uppercase tracking-wider">Quick Links</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href={routeUrl('/project')} class="brutal-link">All Projects</a></li>
+          <li><a href={routeUrl('/achievements')} class="brutal-link">All Achievements</a></li>
+          <li><a href={routeUrl('/blog')} class="brutal-link">Notes &amp; Blog</a></li>
+          <li><a href={routeUrl('/tags')} class="brutal-link">Tags Directory</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Connect -->
+      <div class="space-y-3">
+        <h3 class="font-display font-bold text-base uppercase tracking-wider">Connect</h3>
+        <ul class="space-y-2 text-sm">
+          {SOCIAL_LINKS.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                class="brutal-link inline-flex items-center gap-1.5"
+              >
+                <span>{link.label}</span>
+                {link.external && <Icon name="external-link" size={13} />}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Column 4: CTF Team & Discovery -->
+      <div class="space-y-3">
+        <h3 class="font-display font-bold text-base uppercase tracking-wider">CTF Team & Feeds</h3>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a
+              href={SITE_AUTHOR.tenesys}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="brutal-link inline-flex items-center gap-1.5"
+            >
+              <span>Tenesys (CTFtime)</span>
+              <Icon name="external-link" size={13} />
+            </a>
+          </li>
+          <li>
+            <a href={routeUrl('/rss.xml')} class="brutal-link inline-flex items-center gap-1.5">
+              <Icon name="rss" size={14} />
+              <span>RSS Feed</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t-2 border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p class="text-[var(--muted)] font-mono text-xs sm:text-sm">
+        © {new Date().getFullYear()} {SITE_AUTHOR.name}. Designed &amp; Built by {SITE_AUTHOR.name} · Built with Astro.
+      </p>
+      <a
+        href="#top"
+        id="back-to-top-link"
+        class="brutal-button brutal-button-secondary brutal-button-sm"
+      >
+        <Icon name="arrow-up" size={15} />
+        <span>Back to top</span>
+      </a>
+    </div>
+  </div>
+</footer>

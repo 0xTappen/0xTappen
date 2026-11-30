@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROJECTS } from '../../data/portfolio';
+import { routeUrl } from '../../lib/urls';
+import Icon from '../../components/ui/Icon.astro';
+
+const counts = {
+  all: PROJECTS.length,
+  fullstack: PROJECTS.filter((p) => p.category === 'fullstack').length,
+  web: PROJECTS.filter((p) => p.category === 'web').length,
+  security: PROJECTS.filter((p) => p.category === 'security').length,
+};
+---
+
+<BaseLayout
+  title="Projects Archive"
+  description={`All ${PROJECTS.length} open-source tools, full-stack web apps, and DFIR/CTF projects by Erwin Wijaya.`}
+  path="/project/"
+>
+  <section class="py-12 md:py-16">
+    <div class="brutal-container">
+      <!-- Editorial Masthead -->
+      <header class="mb-8 pb-8 border-b-2 border-[var(--border)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="brutal-badge brutal-badge-primary font-mono">
+              03 / REPOSITORY ARCHIVE
+            </span>
+            <span class="brutal-badge font-mono">
+              {PROJECTS.length} Projects
+            </span>
+          </div>
+
+          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight">
+            All Projects
+          </h1>
+
+          <p class="text-base sm:text-lg text-[var(--muted)] max-w-2xl leading-relaxed text-justify">
+            Arsip repository dari GitHub <code class="font-mono text-sm">0xTappen</code>: aplikasi
+            full-stack (Laravel, Next.js, Express, Flutter) hingga tooling DFIR &amp; CTF.
+          </p>
+        </div>
+
+        <a href={routeUrl('/')} class="brutal-button brutal-button-secondary brutal-button-sm shrink-0">
+          <Icon name="arrow-left" size={15} />
+          <span>Home</span>
+        </a>
+      </header>
+
+      <!-- Filter Bar -->
+      <div class="brutal-card-alt p-4 mb-8 flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+          <button type="button" role="tab" data-proj-tab="all" aria-selected="true" class="proj-tab brutal-button brutal-button-sm">
+            All ({counts.all})
+          </button>
+          <button type="button" role="tab" data-proj-tab="fullstack" aria-selected="false" class="proj-tab brutal-button brutal-button-secondary brutal-button-sm">
+            Full-Stack ({counts.fullstack})
+          </button>
+          <button type="button" role="tab" data-proj-tab="web" aria-selected="false" class="proj-tab brutal-button brutal-button-secondary brutal-button-sm">
+            Web ({counts.web})
+          </button>
+          <button type="button" role="tab" data-proj-tab="security" aria-selected="false" class="proj-tab brutal-button brutal-button-secondary brutal-button-sm">
+            Security &amp; CTF ({counts.security})
+          </button>
+        </div>
+        <span id="proj-count-info" class="font-mono text-xs text-[var(--muted)]">
+          {counts.all} repositories
+        </span>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {PROJECTS.map((project, idx) => (
+          <article
+            class="project-item-card brutal-card brutal-card-interactive p-6 flex flex-col justify-between gap-4"
+            data-category={project.category}
+          >
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3 pb-3 border-b-2 border-[var(--border)]">
+                <span class="font-mono text-xl font-bold text-[var(--link)]">
+                  #{String(idx + 1).padStart(2, '0')}
+                </span>
+                <div class="flex flex-wrap justify-end gap-1.5">
+                  {project.tags.map((tag) => (
+                    <span class="brutal-badge">{tag}</span>
+                  ))}
+                </div>
+              </div>
+
+              <h2 class="font-display font-bold text-2xl leading-snug">{project.title}</h2>
+              <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed text-justify">
+                {project.description}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-[var(--border)]/25">
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="brutal-button brutal-button-secondary brutal-button-sm"
+              >
+                <Icon name="github" size={15} />
+                <span>Repository</span>
+                <Icon name="external-link" size={13} />
+              </a>
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="brutal-button brutal-button-sm"
+                >
+                  <span>Live Demo</span>
+                  <Icon name="external-link" size={13} />
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-proj-tab]');
+    const cards = document.querySelectorAll<HTMLElement>('.project-item-card');
+    const infoEl = document.getElementById('proj-count-info');
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-proj-tab') || 'all';
+        tabs.forEach((t) => {
+          const active = t === btn;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('brutal-button-secondary', !active);
+        });
+        let visible = 0;
+        cards.forEach((card) => {
+          const match = cat === 'all' || card.getAttribute('data-category') === cat;
+          card.classList.toggle('hidden', !match);
+          if (match) visible++;
+        });
+        if (infoEl) infoEl.textContent = `${visible} repositories`;
+      });
+    });
+  </script>
+</BaseLayout>

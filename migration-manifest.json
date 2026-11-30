@@ -1,0 +1,343 @@
+{
+  "auditedAt": "2026-11-30T15:37:01.494Z",
+  "sourceRepo": "https://github.com/0xTappen/erwinwijaya.site",
+  "sourceBranch": "main",
+  "sourceCommit": "ef0f6f1c56b5db3f589a16caab602b111fead1b3",
+  "routes": {
+    "legacy": [
+      "/",
+      "/blog",
+      "/blog/[slug]",
+      "/tags"
+    ],
+    "target": [
+      "/",
+      "/blog/",
+      "/blog/[slug]/",
+      "/tags/",
+      "/404.html",
+      "/rss.xml",
+      "/sitemap-index.xml",
+      "/robots.txt"
+    ]
+  },
+  "counts": {
+    "totalArticles": 10,
+    "publishedArticles": 10,
+    "draftArticles": 0,
+    "featuredArticles": 5,
+    "publicAssets": 20
+  },
+  "articles": [
+    {
+      "slug": "essential-linux-commands",
+      "sourcePath": "src/content/blog/essential-linux-commands/blog.mdx",
+      "frontmatter": {
+        "title": "Linux Cheatsheet",
+        "date": "2025-10-28",
+        "tags": [
+          "linux",
+          "tenesys"
+        ],
+        "summary": "Cheatsheet Linux perintah, trik, one-liners, debugging, keamanan, forensik, dan workflow sehari-hari untuk CTF, pentest, dan administrasi sistem.",
+        "image": "/blog/cheatsheet-linux/linux.jpg",
+        "author": "Erwin Wijaya",
+        "draft": false,
+        "featured": false
+      },
+      "draft": false,
+      "featured": false,
+      "bodySha256": "d34d19420026a20de92c439b8c9fb2f0c0661c20e2d8519c52785f1a4e432324",
+      "bodyLength": 12826,
+      "imageRefs": [
+        "/blog/cheatsheet-linux/linux.jpg"
+      ],
+      "jsxTags": [],
+      "hasMath": true,
+      "headingCount": 84
+    },
+    {
+      "slug": "GlacierCTF2025-RepoViewerRevenge",
+      "sourcePath": "src/content/blog/GlacierCTF2025-RepoViewerRevenge/blog.mdx",
+      "frontmatter": {
+        "title": "GlacierCTF 2025 — Repo Viewer Revenge (Misc)",
+        "date": "2025-11-24",
+        "tags": [
+          "Misc",
+          "writeup",
+          "GlacierCTF"
+        ],
+        "summary": "A complete deep‑dive write‑up for Repo Viewer Revenge — exploiting tokio‑tar PAX parsing weaknesses to smuggle a hidden inner tar containing a symlink to /flag.txt.",
+        "image": "/blog/Glacier/repoviewerrevenge.png",
+        "author": "Erwin Wijaya",
+        "draft": false,
+        "featured": "True"
+      },
+      "draft": false,
+      "featured": true,
+      "bodySha256": "a784fbcadfe70933bcd9bc3c25f0365ebfde06a3b024b224dd51fd9e9640e767",
+      "bodyLength": 5353,
+      "imageRefs": [
+        "/blog/Glacier/repoviewerrevenge.png"
+      ],
+      "jsxTags": [],
+      "hasMath": false,
+      "headingCount": 11
+    },
+    {
+      "slug": "GlacierCTF2025-TypstLotto",
+      "sourcePath": "src/content/blog/GlacierCTF2025-TypstLotto/blog.mdx",
+      "frontmatter": {
+        "title": "GlacierCTF 2025 - Typst Lotto (Misc)",
+        "date": "2025-11-25",
+        "tags": [
+          "Misc",
+          "writeup",
+          "GlacierCTF"
+        ],
+        "summary": "A detailed write-up of the Typst Lotto challenge from GlacierCTF 2023, exploiting Typst's incremental compilation timing behavior.",
+        "image": "/blog/Glacier/typstlotto.png",
+        "author": "Erwin Wijaya",
+        "draft": false,
+        "featured": false
+      },
+      "draft": false,
+      "featured": false,
+      "bodySha256": "38adb8a6ca456e44fa1b315779e3a489d10ca3e055bd086e8ae43596d715243f",
+      "bodyLength": 5931,
+      "imageRefs": [
+        "/blog/Glacier/typstlotto.png"
+      ],
+      "jsxTags": [],
+      "hasMath": false,
+      "headingCount": 12
+    },
+    {
+      "slug": "Gryphons2025-KidNamedJason",
+      "sourcePath": "src/content/blog/Gryphons2025-KidNamedJason/blog.mdx",
+      "frontmatter": {
+        "title": "Gryphons CTF - Kid Named Jason (web/crypto)",
+        "date": "2025-11-03",
+        "tags": [
+          "web",
+          "crypto",
+          "writeup",
+          "gryphons"
+        ],
+        "summary": "Write-up untuk challenge 'Kid named Jason' — JWT header `kid` path traversal + alg=none exploit leading to file leak/flag.",
+        "image": "/blog/the_diary/public.png",
+        "author": "Erwin Wijaya",
+        "draft": false,
+        "featured": false
+      },
+      "draft": false,
+      "featured": false,
+      "bodySha256": "db704c694c35f7a85e107f71e36399c708598375967293067307fab179d0d5bc",
+      "bodyLength": 3584,
+      "imageRefs": [
+        "/blog/the_diary/public.png"
+      ],
+      "jsxTags": [],
+      "hasMath": true,
+      "headingCount": 8
+    },
+    {
+      "slug": "Gryphons2025-MT19937",
+      "sourcePath": "src/content/blog/Gryphons2025-MT19937/blog.mdx",
+      "frontmatter": {
+        "title": "Gryphons CTF - MT19937 (crypto)",
+        "date": "2025-11-03",
+        "tags": [
+          "crypto",
+          "ctf",
+          "writeup",
+          "gryphons"
+        ],
+        "summary": "Write-up for 'The Diary' — recovering MT19937 state from 624 outputs to predict RNG and decrypt flag.",
+        "image": "/blog/the_diary/public.png",
+        "author": "Erwin Wijaya",
+        "draft": false,
+        "featured": true
+      },
+      "draft": false,
+      "featured": true,
+      "bodySha256": "05c599b448f22b880ff70d42ac78a163b6586c8a28f1914e28f81576f641d6ca",
+      "bodyLength": 5491,
+      "imageRefs": [
+        "/blog/the_diary/public.png"
+      ],
+      "jsxTags": [],
+      "hasMath": false,
+      "headingCount": 8
+    },
+    {
+      "slug": "Gryphons2025-psyduck",
+      "sourcePath": "src/content/blog/Gryphons2025-psyduck/blog.mdx",
+      "frontmatter": {
+        "title": "Gryphons CTF - Psyduck Boss Fight (pwn)",
+        "date": "2025-11-03",
+        "tags": [
+          "pwn",
+          "ctf",
+          "writeup",
+          "gryphons"
+        ],
+        "summary": "Write-up untuk challenge 'Psyduck Boss Fight' — integer overflow pada HP Charizard menyebabkan kondisi menang.",
+        "image": "/blog/the_diary/public.png",
+        "author": "Erwin Wijaya",
+        "draft": false,
+        "featured": true
+      },
+      "draft": false,
+      "featured": true,
+      "bodySha256": "1082fe6844b212a2a33ade8ad15ba718746eb5e53a6de2c5829a05784c45efe9",
+      "bodyLength": 3430,
+      "imageRefs": [
+        "/blog/the_diary/public.png"
+      ],
+      "jsxTags": [],
+      "hasMath": false,
+      "headingCount": 6
+    },
+    {
+      "slug": "Gryphons2025-Ret2WinAcademy",
+      "sourcePath": "src/content/blog/Gryphons2025-Ret2WinAcademy/blog.mdx",
+      "frontmatter": {
+        "title": "Gryphons CTF - ret2winacademy (pwn)",
+        "date": "2025-11-03",
+        "tags": [
+          "pwn",
+          "ctf",
+          "writeup",
+          "gryphons"
+        ],
+        "summary": "Write-up for 'ret2winacademy' — stack buffer overflow with 16-byte alignment fix via ret gadget to reach win().",
+        "image": "/blog/the_diary/public.png",
+        "author": "Erwin Wijaya",
+        "draft": false,
+        "featured": false
+      },
+      "draft": false,
+      "featured": false,
+      "bodySha256": "20aedf4aaff32d9c6e6663c9e4282d6ac344de9a9df2172978dcbc983e7a6f37",
+      "bodyLength": 4846,
+      "imageRefs": [
+        "/blog/the_diary/public.png"
+      ],
+      "jsxTags": [],
+      "hasMath": false,
+      "headingCount": 6
+    },
+    {
+      "slug": "Gryphons2025-TheDiary",
+      "sourcePath": "src/content/blog/Gryphons2025-TheDiary/blog.mdx",
+      "frontmatter": {
+        "title": "Gryphons CTF - The Diary (crypto)",
+        "date": "2025-11-03",
+        "tags": [
+          "crypto",
+          "ctf",
+          "writeup",
+          "gryphons"
+        ],
+        "summary": "Write-up for the 'the diary' challenge — custom script + rail-fence + modular shifts.",
+        "image": "/blog/the_diary/public.png",
+        "author": "Erwin Wijaya",
+        "draft": false,
+        "featured": true
+      },
+      "draft": false,
+      "featured": true,
+      "bodySha256": "0dd2b426cc32b28f744a98f2193870bd2b373b75093fd2d36b945e9766962350",
+      "bodyLength": 4395,
+      "imageRefs": [
+        "/blog/the_diary/public.png"
+      ],
+      "jsxTags": [],
+      "hasMath": false,
+      "headingCount": 7
+    },
+    {
+      "slug": "LappungCTFVol2.0-BardofFormatRPG",
+      "sourcePath": "src/content/blog/LappungCTFVol2.0-BardofFormatRPG/blog.mdx",
+      "frontmatter": {
+        "title": "LappungCTF Vol 2.0 - Bard of Format RPG (PWN)",
+        "date": "2025-10-28",
+        "tags": [
+          "pwn",
+          "ctf",
+          "writeup",
+          "lappungctf"
+        ],
+        "summary": "Write-up LappungCTF Vol 2.0 - Bard of Format RPG ",
+        "image": "/blog/LappungCTFVol2.0-BardofFormatRPG/thumb.png",
+        "author": "Erwin Wijaya",
+        "draft": false,
+        "featured": false
+      },
+      "draft": false,
+      "featured": false,
+      "bodySha256": "526b5dd63814bcf62a4ca4c0bc014617333a6b51312ee817e960f97c6278ab37",
+      "bodyLength": 6155,
+      "imageRefs": [
+        "/blog/LappungCTFVol2.0-BardofFormatRPG/thumb.png"
+      ],
+      "jsxTags": [],
+      "hasMath": true,
+      "headingCount": 8
+    },
+    {
+      "slug": "LappungCTFVol2.0-KitsuneCafe",
+      "sourcePath": "src/content/blog/LappungCTFVol2.0-KitsuneCafe/blog.mdx",
+      "frontmatter": {
+        "title": "LappungCTF Vol 2.0 - Kitsune Café (PWN)",
+        "date": "2025-10-28",
+        "tags": [
+          "pwn",
+          "ctf",
+          "writeup",
+          "lappungctf"
+        ],
+        "summary": "Write-up Kitsune Café — ret2brew, buffer overflow sederhana yang manis seperti kopi.",
+        "image": "/blog/LappungCTFVol2.0-KitsuneCafe/image.png",
+        "author": "Erwin Wijaya",
+        "draft": false,
+        "featured": true
+      },
+      "draft": false,
+      "featured": true,
+      "bodySha256": "7b2c8c2121d052928efc289f1df29725c45530969913d0deed622886701600d6",
+      "bodyLength": 4935,
+      "imageRefs": [
+        "/blog/LappungCTFVol2.0-KitsuneCafe/image.png"
+      ],
+      "jsxTags": [
+        "I"
+      ],
+      "hasMath": false,
+      "headingCount": 8
+    }
+  ],
+  "publicAssets": [
+    "android-chrome-192x192.png",
+    "android-chrome-512x512.png",
+    "apple-touch-icon.png",
+    "blog/cheatsheet-linux/linux.jpg",
+    "blog/Glacier/repoviewerrevenge.png",
+    "blog/Glacier/typstlotto.png",
+    "blog/LappungCTFVol2.0-BardofFormatRPG/thumb.png",
+    "blog/LappungCTFVol2.0-KitsuneCafe/image.png",
+    "blog/the_diary/public.png",
+    "favicon-16x16.png",
+    "favicon-32x32.png",
+    "favicon.ico",
+    "file.svg",
+    "globe.svg",
+    "logo/logo.png",
+    "next.svg",
+    "robots.txt",
+    "site.webmanifest",
+    "sitemap.xml",
+    "window.svg"
+  ]
+}

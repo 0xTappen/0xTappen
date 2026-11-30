@@ -1,0 +1,453 @@
+---
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import { SITE_AUTHOR } from '../data/portfolio';
+import {
+  estimateReadingTime,
+  formatDate,
+  normalizeTagKey,
+  type BlogEntry,
+} from '../lib/blog';
+import { buildJsonLdArticle } from '../lib/seo';
+import { routeUrl, withBase } from '../lib/urls';
+import Icon from '../components/ui/Icon.astro';
+
+interface Props {
+  post: BlogEntry;
+  headings: MarkdownHeading[];
+  prevPost: BlogEntry | null;
+  nextPost: BlogEntry | null;
+  relatedPosts: BlogEntry[];
+}
+
+const { post, headings, prevPost, nextPost, relatedPosts } = Astro.props;
+const minDepth = headings.length > 0 ? Math.min(...headings.map((h) => h.depth)) : 2;
+const tocHeadings = headings.filter((h) => h.depth >= minDepth && h.depth <= minDepth + 1);
+const readTime = estimateReadingTime(post.body);
+const articlePath = `/blog/${post.id}/`;
+const authorName = post.data.author || SITE_AUTHOR.name;
+const isWriteup = post.data.tags.some((t) =>
+  ['ctf', 'writeup', 'pwn', 'forensics', 'dfir', 'reverse', 'web', 'crypto'].some((kw) =>
+    t.toLowerCase().includes(kw)
+  )
+);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.summary}
+  path={articlePath}
+  image={post.data.image || SITE_AUTHOR.avatar}
+  type="article"
+  publishedTime={post.data.date.toISOString()}
+  tags={post.data.tags}
+  jsonLd={buildJsonLdArticle(
+    {
+      title: post.data.title,
+      description: post.data.summary,
+      path: articlePath,
+      date: post.data.date,
+      author: authorName,
+      image: post.data.image,
+      tags: post.data.tags,
+    },
+    Astro.site
+  )}
+>
+  <!-- Reading Progress Bar -->
+  <div
+    id="reading-progress"
+    class="fixed top-0 left-0 z-50 h-1 bg-[var(--primary)] w-0 transition-[width] duration-75"
+    aria-hidden="true"
+  ></div>
+
+  <article class="py-10 md:py-16">
+    <div class="brutal-container">
+      <!-- Breadcrumbs -->
+      <nav aria-label="Breadcrumb" class="mb-6 font-mono text-xs sm:text-sm flex flex-wrap items-center gap-2 text-[var(--muted)]">
+        <a href={routeUrl('/')} class="brutal-link">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={routeUrl('/blog')} class="brutal-link">Writeups &amp; Blog</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[var(--foreground)] font-semibold truncate max-w-[260px] sm:max-w-md" aria-current="page">
+          {post.data.title}
+        </span>
+      </nav>
+
+      <!-- Editorial Article Header -->
+      <header class="brutal-card p-6 sm:p-8 lg:p-10 mb-10">
+        <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs text-[var(--muted)] mb-4">
+          {isWriteup ? (
+            <span class="brutal-badge brutal-badge-secondary">CTF WRITEUP</span>
+          ) : (
+            <span class="brutal-badge">TECHNICAL NOTE</span>
+          )}
+          {post.data.featured && (
+            <span class="brutal-badge brutal-badge-primary">FEATURED</span>
+          )}
+          <span class="inline-flex items-center gap-1.5">
+            <Icon name="calendar" size={14} />
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+          </span>
+          <span aria-hidden="true">·</span>
+          <span class="inline-flex items-center gap-1.5">
+            <Icon name="clock" size={14} />
+            <span>{readTime}</span>
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>By {authorName}</span>
+        </div>
+
+        <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.08] mb-4">
+          {post.data.title}
+        </h1>
+
+        <p class="text-base sm:text-lg text-[var(--muted)] max-w-3xl leading-relaxed text-justify mb-5">
+          {post.data.summary}
+        </p>
+
+        {post.data.tags.length > 0 && (
+          <div class="flex flex-wrap gap-2">
+            {post.data.tags.map((tag) => (
+              <a
+                href={routeUrl(`/blog/?tag=${encodeURIComponent(normalizeTagKey(tag))}`)}
+                class="brutal-badge hover:bg-[var(--secondary)]"
+              >
+                #{tag}
+              </a>
+            ))}
+          </div>
+        )}
+
+        {post.data.image && (
+          <div class="mt-6 border-2 border-[var(--border)] rounded-[var(--radius)] overflow-hidden bg-[var(--surface-alt)]">
+            <img
+              src={withBase(post.data.image)}
+              alt={post.data.title}
+              class="w-full max-h-[420px] object-cover block"
+            />
+          </div>
+        )}
+      </header>
+
+      <!-- Mobile TOC -->
+      {tocHeadings.length > 0 && (
+        <details class="lg:hidden brutal-card p-4 mb-8">
+          <summary class="font-display font-bold text-sm uppercase tracking-wider cursor-pointer flex items-center justify-between">
+            <span>On This Page ({tocHeadings.length})</span>
+            <Icon name="chevron-down" size={16} />
+          </summary>
+          <ul class="mt-3 pt-3 border-t-2 border-[var(--border)] space-y-2 text-sm">
+            {tocHeadings.map((h) => (
+              <li class={h.depth > minDepth ? 'pl-4' : ''}>
+                <a href={`#${h.slug}`} class="brutal-link font-normal text-[var(--foreground)]">
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      <!-- 3-Column Editorial Reading Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Sticky TOC -->
+        <aside class="hidden lg:block lg:col-span-3 sticky top-24">
+          {tocHeadings.length > 0 && (
+            <nav aria-label="Table of contents" class="brutal-card p-5 space-y-3">
+              <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[var(--muted)] border-b-2 border-[var(--border)] pb-2">
+                On this page
+              </h2>
+              <ul class="space-y-2 text-sm max-h-[65vh] overflow-y-auto pr-1">
+                {tocHeadings.map((h) => (
+                  <li class={h.depth > minDepth ? 'pl-3.5' : ''}>
+                    <a
+                      href={`#${h.slug}`}
+                      data-toc-link={h.slug}
+                      class="toc-link block py-0.5 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors leading-snug"
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </aside>
+
+        <!-- Central MDX Prose -->
+        <div class="lg:col-span-7 min-w-0">
+          <div id="article-content" class="article-prose">
+            <slot />
+          </div>
+        </div>
+
+        <!-- Right Metadata / Quick Actions Rail -->
+        <aside class="lg:col-span-2 lg:sticky lg:top-24 space-y-4">
+          <div class="brutal-card p-4 space-y-2.5">
+            <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+              Actions
+            </h2>
+            <button
+              type="button"
+              id="copy-article-url-btn"
+              class="brutal-button brutal-button-secondary brutal-button-sm w-full justify-start"
+            >
+              <Icon name="copy" size={14} />
+              <span id="copy-article-url-label">Copy Link</span>
+            </button>
+            <a
+              href={routeUrl('/blog')}
+              class="brutal-button brutal-button-secondary brutal-button-sm w-full justify-start"
+            >
+              <Icon name="arrow-left" size={14} />
+              <span>All Writeups</span>
+            </a>
+          </div>
+
+          <div class="brutal-card-alt p-4 space-y-2">
+            <div class="flex items-center gap-2.5">
+              <img
+                src={withBase(SITE_AUTHOR.avatar)}
+                alt={SITE_AUTHOR.name}
+                width="36"
+                height="36"
+                class="w-9 h-9 rounded-[var(--radius-sm)] border-2 border-[var(--border)] object-cover"
+              />
+              <div class="min-w-0">
+                <p class="font-display font-bold text-sm truncate">{authorName}</p>
+                <p class="font-mono text-[11px] text-[var(--muted)]">{SITE_AUTHOR.handle}</p>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted)] leading-relaxed">
+              DFIR &amp; Cybersecurity · Tenesys CTF Lead.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Prev / Next Navigation -->
+      {(prevPost || nextPost) && (
+        <nav aria-label="Adjacent articles" class="mt-14 pt-8 border-t-2 border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            {prevPost && (
+              <a
+                href={routeUrl(`/blog/${prevPost.id}`)}
+                class="brutal-card brutal-card-interactive p-5 block h-full"
+              >
+                <span class="font-mono text-xs uppercase tracking-wider text-[var(--muted)] inline-flex items-center gap-1">
+                  <Icon name="arrow-left" size={13} />
+                  <span>Previous Writeup</span>
+                </span>
+                <p class="font-display font-bold text-lg mt-1.5">{prevPost.data.title}</p>
+              </a>
+            )}
+          </div>
+          <div>
+            {nextPost && (
+              <a
+                href={routeUrl(`/blog/${nextPost.id}`)}
+                class="brutal-card brutal-card-interactive p-5 block h-full sm:text-right"
+              >
+                <span class="font-mono text-xs uppercase tracking-wider text-[var(--muted)] inline-flex items-center gap-1 sm:justify-end">
+                  <span>Next Writeup</span>
+                  <Icon name="arrow-right" size={13} />
+                </span>
+                <p class="font-display font-bold text-lg mt-1.5">{nextPost.data.title}</p>
+              </a>
+            )}
+          </div>
+        </nav>
+      )}
+
+      <!-- Related Writeups -->
+      {relatedPosts.length > 0 && (
+        <section aria-label="Related writeups" class="mt-12 pt-8 border-t-2 border-[var(--border)]">
+          <h2 class="font-display font-bold text-2xl mb-6">Related Writeups</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {relatedPosts.map((rel) => (
+              <article class="brutal-card brutal-card-interactive p-5 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="font-mono text-xs text-[var(--muted)]">{formatDate(rel.data.date)}</span>
+                  <h3 class="font-display font-bold text-lg mt-1 leading-snug">
+                    <a href={routeUrl(`/blog/${rel.id}`)} class="hover:text-[var(--link)]">
+                      {rel.data.title}
+                    </a>
+                  </h3>
+                  <p class="text-sm text-[var(--muted)] line-clamp-2 mt-2">{rel.data.summary}</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  {rel.data.tags.slice(0, 3).map((tag) => (
+                    <span class="brutal-badge">#{tag}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </article>
+
+  <!-- Image Lightbox Dialog -->
+  <dialog
+    id="image-lightbox"
+    aria-label="Enlarged image preview"
+    class="m-auto max-w-[94vw] max-h-[92vh] p-2 bg-[var(--surface)] border-2 border-[var(--border)] rounded-[var(--radius)] shadow-[var(--shadow-lg)] backdrop:bg-black/80"
+  >
+    <div class="flex justify-end mb-2">
+      <button
+        type="button"
+        id="lightbox-close-btn"
+        class="brutal-button brutal-button-secondary brutal-button-sm"
+        aria-label="Close image preview"
+      >
+        <Icon name="x" size={16} />
+        <span>Close</span>
+      </button>
+    </div>
+    <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[80vh] object-contain mx-auto block" />
+    <p id="lightbox-caption" class="text-xs font-mono text-[var(--muted)] text-center mt-2"></p>
+  </dialog>
+
+  <style>
+    .toc-link.is-active {
+      color: var(--link);
+      font-weight: 700;
+    }
+    #image-lightbox:not([open]) {
+      display: none;
+    }
+  </style>
+
+  <script>
+    // 1. Reading progress bar
+    const progressEl = document.getElementById('reading-progress');
+    const articleEl = document.getElementById('article-content');
+    if (progressEl && articleEl) {
+      const updateProgress = () => {
+        const rect = articleEl.getBoundingClientRect();
+        const total = articleEl.offsetHeight - window.innerHeight * 0.6;
+        if (total <= 0) {
+          progressEl.style.width = '100%';
+          return;
+        }
+        const scrolled = Math.min(Math.max(-rect.top, 0), total);
+        progressEl.style.width = `${Math.round((scrolled / total) * 100)}%`;
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+    }
+
+    // 2. Enhance Shiki code blocks with header + exact copy button
+    document.querySelectorAll<HTMLPreElement>('#article-content pre.astro-code').forEach((pre) => {
+      if (pre.parentElement?.classList.contains('code-block-wrapper')) return;
+      const lang = pre.getAttribute('data-language') || 'text';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'code-block-wrapper';
+
+      const header = document.createElement('div');
+      header.className = 'code-block-header';
+
+      const langLabel = document.createElement('span');
+      langLabel.textContent = lang.toUpperCase();
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'code-copy-btn';
+      copyBtn.textContent = 'Copy';
+      copyBtn.setAttribute('aria-label', `Copy ${lang} code`);
+
+      copyBtn.addEventListener('click', async () => {
+        const code = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+        try {
+          await navigator.clipboard.writeText(code);
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => {
+            copyBtn.textContent = 'Copy';
+          }, 2000);
+        } catch {
+          copyBtn.textContent = 'Failed';
+          setTimeout(() => {
+            copyBtn.textContent = 'Copy';
+          }, 2000);
+        }
+      });
+
+      header.appendChild(langLabel);
+      header.appendChild(copyBtn);
+      pre.parentNode?.insertBefore(wrapper, pre);
+      wrapper.appendChild(header);
+      wrapper.appendChild(pre);
+    });
+
+    // 3. Wrap tables in horizontal scroll container
+    document.querySelectorAll<HTMLTableElement>('#article-content table').forEach((table) => {
+      if (table.parentElement?.classList.contains('table-scroll')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'table-scroll';
+      table.parentNode?.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+
+    // 4. Active TOC heading tracking
+    const tocLinks = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
+    if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+      const headingEls = Array.from(tocLinks)
+        .map((l) => document.getElementById(l.getAttribute('data-toc-link') || ''))
+        .filter((el): el is HTMLElement => el !== null);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              tocLinks.forEach((l) =>
+                l.classList.toggle('is-active', l.getAttribute('data-toc-link') === id)
+              );
+            }
+          }
+        },
+        { rootMargin: '-15% 0px -70% 0px', threshold: 0 }
+      );
+      headingEls.forEach((h) => observer.observe(h));
+    }
+
+    // 5. Copy article URL
+    const copyUrlBtn = document.getElementById('copy-article-url-btn');
+    const copyUrlLabel = document.getElementById('copy-article-url-label');
+    copyUrlBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        if (copyUrlLabel) copyUrlLabel.textContent = 'Copied!';
+        setTimeout(() => {
+          if (copyUrlLabel) copyUrlLabel.textContent = 'Copy Link';
+        }, 2000);
+      } catch {
+        if (copyUrlLabel) copyUrlLabel.textContent = 'Copy Failed';
+      }
+    });
+
+    // 6. Image lightbox
+    const lightbox = document.getElementById('image-lightbox') as HTMLDialogElement | null;
+    const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close-btn');
+
+    if (lightbox && lightboxImg) {
+      document.querySelectorAll<HTMLImageElement>('#article-content img').forEach((img) => {
+        img.addEventListener('click', () => {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          if (lightboxCaption) lightboxCaption.textContent = img.alt || '';
+          lightbox.showModal();
+        });
+      });
+
+      lightboxClose?.addEventListener('click', () => lightbox.close());
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.close();
+      });
+    }
+  </script>
+</BaseLayout>

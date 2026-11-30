@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../sections/Hero.astro';
+import Marquee from '../sections/Marquee.astro';
+import ProfileBento from '../sections/ProfileBento.astro';
+import WorkShowcase from '../sections/WorkShowcase.astro';
+import TrackRecord from '../sections/TrackRecord.astro';
+import Contact from '../sections/Contact.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../data/portfolio';
+import { buildJsonLdPerson } from '../lib/seo';
+---
+
+<BaseLayout
+  title={SITE_TITLE}
+  description={SITE_DESCRIPTION}
+  path="/"
+  jsonLd={buildJsonLdPerson(Astro.site)}
+>
+  <Hero />
+  <Marquee />
+  <ProfileBento />
+  <WorkShowcase />
+  <TrackRecord />
+  <Contact />
+</BaseLayout>

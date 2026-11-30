@@ -1,0 +1,64 @@
+---
+import { MARQUEE_ITEMS } from '../data/portfolio';
+import Icon from '../components/ui/Icon.astro';
+---
+
+<section
+  class="marquee-wrapper border-b-2 border-[var(--border)] bg-[var(--primary)] text-[var(--on-primary)] overflow-hidden"
+  data-paused="false"
+  aria-label="Focus areas"
+>
+  <div class="flex items-center">
+    <button
+      type="button"
+      id="marquee-toggle-btn"
+      class="shrink-0 z-10 inline-flex items-center justify-center w-11 h-11 bg-[var(--primary)] border-r-2 border-[var(--border)] hover:bg-[var(--secondary)] transition-colors cursor-pointer"
+      aria-label="Pause scrolling marquee"
+      aria-pressed="false"
+      title="Pause marquee"
+    >
+      <span data-icon-pause><Icon name="pause" size={16} /></span>
+      <span data-icon-play class="hidden"><Icon name="play" size={16} /></span>
+    </button>
+
+    <div class="flex-1 overflow-hidden py-2.5">
+      <div class="marquee-track font-mono font-bold text-xs sm:text-sm tracking-widest uppercase">
+        <div class="flex items-center gap-6 pr-6">
+          {MARQUEE_ITEMS.map((item) => (
+            <span class="inline-flex items-center gap-6 whitespace-nowrap">
+              <span>{item}</span>
+              <span aria-hidden="true">◆</span>
+            </span>
+          ))}
+        </div>
+        <div class="marquee-duplicate flex items-center gap-6 pr-6" aria-hidden="true">
+          {MARQUEE_ITEMS.map((item) => (
+            <span class="inline-flex items-center gap-6 whitespace-nowrap">
+              <span>{item}</span>
+              <span>◆</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const wrapper = document.querySelector<HTMLElement>('.marquee-wrapper');
+  const btn = document.getElementById('marquee-toggle-btn');
+  const pauseIcon = btn?.querySelector('[data-icon-pause]');
+  const playIcon = btn?.querySelector('[data-icon-play]');
+
+  btn?.addEventListener('click', () => {
+    if (!wrapper || !btn) return;
+    const isPaused = wrapper.getAttribute('data-paused') === 'true';
+    const nextPaused = !isPaused;
+    wrapper.setAttribute('data-paused', nextPaused ? 'true' : 'false');
+    btn.setAttribute('aria-pressed', nextPaused ? 'true' : 'false');
+    btn.setAttribute('aria-label', nextPaused ? 'Play scrolling marquee' : 'Pause scrolling marquee');
+    btn.setAttribute('title', nextPaused ? 'Play marquee' : 'Pause marquee');
+    pauseIcon?.classList.toggle('hidden', nextPaused);
+    playIcon?.classList.toggle('hidden', !nextPaused);
+  });
+</script>

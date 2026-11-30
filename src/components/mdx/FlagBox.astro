@@ -1,0 +1,22 @@
+---
+interface Props {
+  flag: string;
+  label?: string;
+}
+
+const { flag, label = 'CAPTURED FLAG' } = Astro.props;
+---
+
+<div class="my-6 p-4 bg-[var(--surface)] border-2 border-[var(--border)] rounded-[var(--radius)] shadow-[var(--shadow-sm)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+  <div class="min-w-0">
+    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--primary)] block mb-1">
+      {label}
+    </span>
+    <code class="font-mono text-sm sm:text-base font-bold text-[var(--foreground)] break-all bg-transparent border-0 p-0">
+      {flag}
+    </code>
+  </div>
+  <span class="brutal-badge brutal-badge-primary font-mono shrink-0">
+    SOLVED
+  </span>
+</div>

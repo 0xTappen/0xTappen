@@ -1,0 +1,29 @@
+---
+interface Props {
+  index: string;
+  title: string;
+  subtitle?: string;
+  id?: string;
+}
+
+const { index, title, subtitle, id } = Astro.props;
+---
+
+<div class="mb-10 md:mb-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="brutal-badge brutal-badge-primary font-mono text-xs tracking-wider uppercase">
+      {index}
+    </span>
+    <div class="h-0.5 flex-1 bg-[var(--border)]" aria-hidden="true"></div>
+  </div>
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+    <h2 id={id} class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+      {title}
+    </h2>
+    {subtitle && (
+      <p class="text-sm sm:text-base text-[var(--muted)] max-w-md font-medium">
+        {subtitle}
+      </p>
+    )}
+  </div>
+</div>

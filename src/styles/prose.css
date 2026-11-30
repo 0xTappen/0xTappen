@@ -1,0 +1,288 @@
+/* Article prose & technical reading styles */
+.article-prose {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--foreground);
+  max-width: 74ch;
+  overflow-wrap: break-word;
+}
+
+.article-prose > *:first-child {
+  margin-top: 0;
+}
+
+.article-prose h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.1rem);
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--border);
+  scroll-margin-top: 5.5rem;
+}
+
+.article-prose h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--border);
+  scroll-margin-top: 5.5rem;
+}
+
+.article-prose h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.article-prose h4 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.article-prose p {
+  margin-block: 1.125rem;
+}
+
+.article-prose a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.article-prose a:hover {
+  text-decoration-thickness: 2.5px;
+}
+
+.article-prose strong {
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.article-prose ul {
+  list-style-type: square;
+  padding-left: 1.5rem;
+  margin-block: 1rem;
+}
+
+.article-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-block: 1rem;
+}
+
+.article-prose li {
+  margin-block: 0.4rem;
+}
+
+.article-prose li > ul,
+.article-prose li > ol {
+  margin-block: 0.25rem;
+}
+
+.article-prose blockquote {
+  margin-block: 1.5rem;
+  padding: 0.875rem 1.25rem;
+  background-color: var(--surface-alt);
+  border-left: 4px solid var(--primary);
+  border-top: 1.5px solid var(--border);
+  border-right: 1.5px solid var(--border);
+  border-bottom: 1.5px solid var(--border);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--foreground);
+}
+
+.article-prose blockquote p:first-child {
+  margin-top: 0;
+}
+
+.article-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.article-prose hr {
+  border: 0;
+  border-top: 2px solid var(--border);
+  margin-block: 2.25rem;
+}
+
+/* Inline code */
+.article-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.15rem 0.4rem;
+  background-color: var(--surface-alt);
+  color: var(--link);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  word-break: break-word;
+}
+
+/* Code blocks (Shiki dual-theme) */
+.code-block-wrapper {
+  position: relative;
+  margin-block: 1.5rem;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  background-color: var(--surface);
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.875rem;
+  background-color: var(--surface-alt);
+  border-bottom: var(--border-width) solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.code-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  min-height: 28px;
+  background-color: var(--surface);
+  color: var(--foreground);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.code-copy-btn:hover {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.article-prose pre.astro-code {
+  margin: 0;
+  padding: 1rem 1.125rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  tab-size: 4;
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
+
+.article-prose pre.astro-code code {
+  font-family: var(--font-mono);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  white-space: pre;
+}
+
+.article-prose pre.astro-code span {
+  color: var(--shiki-light);
+}
+
+:root[data-theme="dark"] .article-prose pre.astro-code {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
+}
+
+:root[data-theme="dark"] .article-prose pre.astro-code span {
+  color: var(--shiki-dark);
+}
+
+/* Tables */
+.article-prose .table-scroll {
+  overflow-x: auto;
+  margin-block: 1.5rem;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.article-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  background-color: var(--surface);
+}
+
+.article-prose thead {
+  background-color: var(--surface-alt);
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.article-prose th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.article-prose td {
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+}
+
+/* Responsive images */
+.article-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block: 1.5rem;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  cursor: zoom-in;
+}
+
+/* KaTeX math blocks */
+.article-prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.75rem 0.5rem;
+  margin-block: 1.25rem;
+}
+
+/* Native <details> spoiler / payload foldouts in MDX */
+.article-prose details {
+  margin-block: 1.5rem;
+  padding: 0.85rem 1.1rem;
+  background-color: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.article-prose details > summary {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.article-prose details[open] > summary {
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1.5px solid var(--border);
+}

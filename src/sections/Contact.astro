@@ -1,0 +1,95 @@
+---
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../data/portfolio';
+import Icon from '../components/ui/Icon.astro';
+---
+
+<section id="contact" class="py-16 md:py-24 border-t-2 border-[var(--border)]">
+  <div class="brutal-container">
+    <div class="bg-[var(--primary)] text-[var(--on-primary)] border-2 border-[var(--border)] rounded-[var(--radius)] shadow-[var(--shadow-lg)] p-6 sm:p-10 lg:p-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-block px-3 py-1 bg-[var(--secondary)] text-[var(--on-primary)] border-2 border-[#171717] rounded-[var(--radius-sm)] font-mono text-xs font-bold uppercase tracking-wider">
+            04 / GET IN TOUCH
+          </span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#171717]">
+            Interested in Collaborating?
+          </h2>
+          <p class="text-base sm:text-lg text-[#171717]/90 max-w-xl font-medium">
+            Feel free to send me an email or connect via LinkedIn.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <div class="flex flex-wrap gap-3">
+            <a
+              href={`mailto:${EMAIL}`}
+              class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#171717] text-[#FFF5E6] border-2 border-[#171717] rounded-[var(--radius)] shadow-[4px_4px_0_#FFF5E6] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform font-display font-bold text-sm sm:text-base"
+            >
+              <Icon name="mail" size={18} />
+              <span>Send Email</span>
+            </a>
+
+            <button
+              type="button"
+              id="copy-email-btn"
+              data-email={EMAIL}
+              class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 bg-[#FFF5E6] text-[#171717] border-2 border-[#171717] rounded-[var(--radius)] shadow-[4px_4px_0_#171717] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform font-mono font-bold text-xs sm:text-sm cursor-pointer"
+            >
+              <Icon name="copy" size={16} />
+              <span id="copy-email-label">Copy Email</span>
+            </button>
+          </div>
+
+          <p id="copy-email-status" class="font-mono text-xs font-semibold text-[#171717] min-h-[1.25rem]" role="status" aria-live="polite">
+            {EMAIL}
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FFF5E6] text-[#171717] border-2 border-[#171717] rounded-[var(--radius-sm)] font-mono text-xs font-bold hover:bg-[var(--secondary)]"
+            >
+              <Icon name="github" size={14} />
+              <span>GitHub</span>
+              <Icon name="external-link" size={12} />
+            </a>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FFF5E6] text-[#171717] border-2 border-[#171717] rounded-[var(--radius-sm)] font-mono text-xs font-bold hover:bg-[var(--secondary)]"
+            >
+              <Icon name="linkedin" size={14} />
+              <span>LinkedIn</span>
+              <Icon name="external-link" size={12} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyLabel = document.getElementById('copy-email-label');
+  const copyStatus = document.getElementById('copy-email-status');
+
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.getAttribute('data-email');
+    if (!email) return;
+    try {
+      await navigator.clipboard.writeText(email);
+      if (copyLabel) copyLabel.textContent = 'Copied!';
+      if (copyStatus) copyStatus.textContent = `Copied ${email} to clipboard.`;
+      setTimeout(() => {
+        if (copyLabel) copyLabel.textContent = 'Copy Email';
+        if (copyStatus) copyStatus.textContent = email;
+      }, 2500);
+    } catch {
+      if (copyStatus) copyStatus.textContent = `Copy failed — email: ${email}`;
+    }
+  });
+</script>

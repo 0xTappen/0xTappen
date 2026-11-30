@@ -1,0 +1,47 @@
+---
+interface Props {
+  type?: 'note' | 'tip' | 'warn' | 'danger';
+  title?: string;
+}
+
+const { type = 'note', title } = Astro.props;
+
+const labels: Record<NonNullable<Props['type']>, string> = {
+  note: 'NOTE',
+  tip: 'TIP',
+  warn: 'WARNING',
+  danger: 'ALERT',
+};
+
+const borderColors: Record<NonNullable<Props['type']>, string> = {
+  note: 'border-l-[var(--link)]',
+  tip: 'border-l-[var(--success)]',
+  warn: 'border-l-[var(--secondary)]',
+  danger: 'border-l-[var(--error)]',
+};
+
+const badgeClasses: Record<NonNullable<Props['type']>, string> = {
+  note: 'bg-[var(--surface)] text-[var(--link)]',
+  tip: 'bg-[var(--surface)] text-[var(--success)]',
+  warn: 'bg-[var(--secondary)] text-[var(--on-secondary)]',
+  danger: 'bg-[var(--error)] text-white',
+};
+---
+
+<aside
+  class={`my-6 p-4 sm:p-5 bg-[var(--surface-alt)] border-2 border-[var(--border)] border-l-[6px] ${borderColors[type]} rounded-[var(--radius)] shadow-[var(--shadow-sm)]`}
+>
+  <div class="flex items-center gap-2 mb-2">
+    <span class={`inline-block px-2 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider border border-[var(--border)] rounded-[var(--radius-sm)] ${badgeClasses[type]}`}>
+      {labels[type]}
+    </span>
+    {title && (
+      <span class="font-display font-bold text-sm sm:text-base text-[var(--foreground)]">
+        {title}
+      </span>
+    )}
+  </div>
+  <div class="text-sm sm:text-base text-[var(--foreground)] [&>p:first-child]:mt-0 [&>p:last-child]:mb-0">
+    <slot />
+  </div>
+</aside>

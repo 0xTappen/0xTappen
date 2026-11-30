@@ -1,0 +1,106 @@
+---
+import { SITE_AUTHOR, SOCIAL_LINKS } from '../data/portfolio';
+import { routeUrl, withBase } from '../lib/urls';
+import Icon from '../components/ui/Icon.astro';
+---
+
+<section id="home" class="py-12 md:py-20 lg:py-24 border-b-2 border-[var(--border)]">
+  <div class="brutal-container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Column: Editorial Identity -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex flex-wrap items-center gap-2">
+          <span class="brutal-badge brutal-badge-secondary font-mono uppercase tracking-wider">
+            {SITE_AUTHOR.greeting}
+          </span>
+          <span class="brutal-badge font-mono">
+            {SITE_AUTHOR.handle}
+          </span>
+        </div>
+
+        <h1 class="font-display font-bold tracking-tighter leading-[0.94] text-[clamp(3.25rem,8vw,6.25rem)] uppercase">
+          ERWIN<br />
+          WIJAYA<span class="text-[var(--primary)]">.</span>
+        </h1>
+
+        <ul class="flex flex-wrap gap-2 pt-1" aria-label="Roles">
+          {SITE_AUTHOR.roles.map((role, idx) => (
+            <li
+              class:list={[
+                'brutal-badge text-xs sm:text-sm py-1.5 px-3',
+                idx === 0 ? 'brutal-badge-primary' : '',
+              ]}
+            >
+              {role}
+            </li>
+          ))}
+        </ul>
+
+        <p class="text-base sm:text-lg text-[var(--muted)] max-w-xl leading-relaxed">
+          {SITE_AUTHOR.bio}
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#work" class="brutal-button">
+            <span>Explore Work</span>
+            <Icon name="arrow-right" size={18} />
+          </a>
+          <a href={routeUrl('/blog')} class="brutal-button brutal-button-secondary">
+            <Icon name="book-open" size={18} />
+            <span>Read Writeups</span>
+          </a>
+        </div>
+
+        <!-- Social Links -->
+        <div class="flex flex-wrap items-center gap-3 pt-3">
+          <span class="font-mono text-xs uppercase tracking-wider text-[var(--muted)] mr-1">
+            Connect:
+          </span>
+          {SOCIAL_LINKS.map((link) => (
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+              class="inline-flex items-center gap-2 px-3 py-2 min-h-[40px] bg-[var(--surface)] border-2 border-[var(--border)] rounded-[var(--radius)] shadow-[var(--shadow-sm)] hover:bg-[var(--surface-alt)] text-sm font-semibold transition-colors"
+            >
+              <Icon name={link.icon} size={16} />
+              <span>{link.label}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right Column: Offset Framed Portrait -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div class="relative w-full max-w-[340px] sm:max-w-[380px]">
+          <!-- Orange backing panel -->
+          <div
+            class="absolute inset-0 translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 bg-[var(--primary)] border-2 border-[var(--border)] rounded-[var(--radius)]"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Portrait frame -->
+          <div class="relative bg-[var(--surface)] border-2 border-[var(--border)] rounded-[var(--radius)] overflow-hidden shadow-[var(--shadow-md)]">
+            <img
+              src={withBase(SITE_AUTHOR.avatar)}
+              alt={`Portrait of ${SITE_AUTHOR.name}`}
+              width="380"
+              height="380"
+              fetchpriority="high"
+              class="w-full aspect-square object-cover block"
+            />
+            <div class="flex items-center justify-between px-4 py-3 border-t-2 border-[var(--border)] bg-[var(--surface)]">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider">
+                {SITE_AUTHOR.handle}
+              </span>
+              <span class="font-mono text-xs text-[var(--muted)]">
+                Tenesys CTF
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
