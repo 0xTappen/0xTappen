@@ -61,44 +61,33 @@ const isWriteup = post.data.tags.some((t) =>
     aria-hidden="true"
   ></div>
 
-  <article class="py-10 md:py-16">
+  <article class="py-10 md:py-14">
     <div class="brutal-container">
       <!-- Breadcrumbs -->
-      <nav aria-label="Breadcrumb" class="mb-6 font-mono text-xs sm:text-sm flex flex-wrap items-center gap-2 text-[var(--muted)]">
+      <nav aria-label="Breadcrumb" class="mb-5 font-mono text-xs flex flex-wrap items-center gap-2 text-[var(--muted)]">
         <a href={routeUrl('/')} class="brutal-link">Home</a>
         <span aria-hidden="true">/</span>
         <a href={routeUrl('/blog')} class="brutal-link">Writeups &amp; Blog</a>
         <span aria-hidden="true">/</span>
-        <span class="text-[var(--foreground)] font-semibold truncate max-w-[260px] sm:max-w-md" aria-current="page">
+        <span class="text-[var(--foreground)] font-semibold truncate max-w-[240px] sm:max-w-md" aria-current="page">
           {post.data.title}
         </span>
       </nav>
 
-      <!-- Editorial Article Header -->
-      <header class="brutal-card p-6 sm:p-8 lg:p-10 mb-10">
-        <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs text-[var(--muted)] mb-4">
-          {isWriteup ? (
-            <span class="brutal-badge brutal-badge-secondary">CTF WRITEUP</span>
-          ) : (
-            <span class="brutal-badge">TECHNICAL NOTE</span>
-          )}
-          {post.data.featured && (
-            <span class="brutal-badge brutal-badge-primary">FEATURED</span>
-          )}
-          <span class="inline-flex items-center gap-1.5">
-            <Icon name="calendar" size={14} />
-            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      <!-- Focused Article Header -->
+      <header class="pb-8 mb-8 border-b-2 border-[var(--border)]">
+        <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs text-[var(--muted)] mb-3">
+          <span class={post.data.featured ? 'brutal-badge brutal-badge-primary' : 'brutal-badge brutal-badge-secondary'}>
+            {isWriteup ? 'CTF WRITEUP' : 'NOTE'}
           </span>
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
           <span aria-hidden="true">·</span>
-          <span class="inline-flex items-center gap-1.5">
-            <Icon name="clock" size={14} />
-            <span>{readTime}</span>
-          </span>
+          <span>{readTime}</span>
           <span aria-hidden="true">·</span>
-          <span>By {authorName}</span>
+          <span>{authorName}</span>
         </div>
 
-        <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.08] mb-4">
+        <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.08] mb-4 max-w-4xl">
           {post.data.title}
         </h1>
 
@@ -107,7 +96,7 @@ const isWriteup = post.data.tags.some((t) =>
         </p>
 
         {post.data.tags.length > 0 && (
-          <div class="flex flex-wrap gap-2">
+          <div class="flex flex-wrap gap-1.5">
             {post.data.tags.map((tag) => (
               <a
                 href={routeUrl(`/blog/?tag=${encodeURIComponent(normalizeTagKey(tag))}`)}
@@ -149,16 +138,16 @@ const isWriteup = post.data.tags.some((t) =>
         </details>
       )}
 
-      <!-- 3-Column Editorial Reading Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Left Sticky TOC -->
-        <aside class="hidden lg:block lg:col-span-3 sticky top-24">
+      <!-- Clean 2-Column Reading Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left Sticky TOC + Actions -->
+        <aside class="hidden lg:block lg:col-span-3 sticky top-24 space-y-4">
           {tocHeadings.length > 0 && (
             <nav aria-label="Table of contents" class="brutal-card p-5 space-y-3">
               <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[var(--muted)] border-b-2 border-[var(--border)] pb-2">
                 On this page
               </h2>
-              <ul class="space-y-2 text-sm max-h-[65vh] overflow-y-auto pr-1">
+              <ul class="space-y-2 text-sm max-h-[60vh] overflow-y-auto pr-1">
                 {tocHeadings.map((h) => (
                   <li class={h.depth > minDepth ? 'pl-3.5' : ''}>
                     <a
@@ -173,21 +162,8 @@ const isWriteup = post.data.tags.some((t) =>
               </ul>
             </nav>
           )}
-        </aside>
 
-        <!-- Central MDX Prose -->
-        <div class="lg:col-span-7 min-w-0">
-          <div id="article-content" class="article-prose">
-            <slot />
-          </div>
-        </div>
-
-        <!-- Right Metadata / Quick Actions Rail -->
-        <aside class="lg:col-span-2 lg:sticky lg:top-24 space-y-4">
-          <div class="brutal-card p-4 space-y-2.5">
-            <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-              Actions
-            </h2>
+          <div class="flex flex-col gap-2">
             <button
               type="button"
               id="copy-article-url-btn"
@@ -204,26 +180,14 @@ const isWriteup = post.data.tags.some((t) =>
               <span>All Writeups</span>
             </a>
           </div>
-
-          <div class="brutal-card-alt p-4 space-y-2">
-            <div class="flex items-center gap-2.5">
-              <img
-                src={withBase(SITE_AUTHOR.avatar)}
-                alt={SITE_AUTHOR.name}
-                width="36"
-                height="36"
-                class="w-9 h-9 rounded-[var(--radius-sm)] border-2 border-[var(--border)] object-cover"
-              />
-              <div class="min-w-0">
-                <p class="font-display font-bold text-sm truncate">{authorName}</p>
-                <p class="font-mono text-[11px] text-[var(--muted)]">{SITE_AUTHOR.handle}</p>
-              </div>
-            </div>
-            <p class="text-xs text-[var(--muted)] leading-relaxed">
-              DFIR &amp; Cybersecurity · Tenesys CTF Lead.
-            </p>
-          </div>
         </aside>
+
+        <!-- Central MDX Prose -->
+        <div class="lg:col-span-9 min-w-0">
+          <div id="article-content" class="article-prose">
+            <slot />
+          </div>
+        </div>
       </div>
 
       <!-- Prev / Next Navigation -->
@@ -237,9 +201,9 @@ const isWriteup = post.data.tags.some((t) =>
               >
                 <span class="font-mono text-xs uppercase tracking-wider text-[var(--muted)] inline-flex items-center gap-1">
                   <Icon name="arrow-left" size={13} />
-                  <span>Previous Writeup</span>
+                  <span>Previous</span>
                 </span>
-                <p class="font-display font-bold text-lg mt-1.5">{prevPost.data.title}</p>
+                <p class="font-display font-bold text-lg mt-1">{prevPost.data.title}</p>
               </a>
             )}
           </div>
@@ -250,10 +214,10 @@ const isWriteup = post.data.tags.some((t) =>
                 class="brutal-card brutal-card-interactive p-5 block h-full sm:text-right"
               >
                 <span class="font-mono text-xs uppercase tracking-wider text-[var(--muted)] inline-flex items-center gap-1 sm:justify-end">
-                  <span>Next Writeup</span>
+                  <span>Next</span>
                   <Icon name="arrow-right" size={13} />
                 </span>
-                <p class="font-display font-bold text-lg mt-1.5">{nextPost.data.title}</p>
+                <p class="font-display font-bold text-lg mt-1">{nextPost.data.title}</p>
               </a>
             )}
           </div>
@@ -262,25 +226,18 @@ const isWriteup = post.data.tags.some((t) =>
 
       <!-- Related Writeups -->
       {relatedPosts.length > 0 && (
-        <section aria-label="Related writeups" class="mt-12 pt-8 border-t-2 border-[var(--border)]">
-          <h2 class="font-display font-bold text-2xl mb-6">Related Writeups</h2>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <section aria-label="Related writeups" class="mt-10 pt-8 border-t-2 border-[var(--border)]">
+          <h2 class="font-display font-bold text-xl mb-5">Related Writeups</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             {relatedPosts.map((rel) => (
-              <article class="brutal-card brutal-card-interactive p-5 flex flex-col justify-between gap-3">
-                <div>
-                  <span class="font-mono text-xs text-[var(--muted)]">{formatDate(rel.data.date)}</span>
-                  <h3 class="font-display font-bold text-lg mt-1 leading-snug">
-                    <a href={routeUrl(`/blog/${rel.id}`)} class="hover:text-[var(--link)]">
-                      {rel.data.title}
-                    </a>
-                  </h3>
-                  <p class="text-sm text-[var(--muted)] line-clamp-2 mt-2">{rel.data.summary}</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                  {rel.data.tags.slice(0, 3).map((tag) => (
-                    <span class="brutal-badge">#{tag}</span>
-                  ))}
-                </div>
+              <article class="brutal-card brutal-card-interactive p-5 flex flex-col justify-between gap-2">
+                <span class="font-mono text-xs text-[var(--muted)]">{formatDate(rel.data.date)}</span>
+                <h3 class="font-display font-bold text-base leading-snug">
+                  <a href={routeUrl(`/blog/${rel.id}`)} class="hover:text-[var(--link)]">
+                    {rel.data.title}
+                  </a>
+                </h3>
+                <p class="text-xs text-[var(--muted)] line-clamp-2">{rel.data.summary}</p>
               </article>
             ))}
           </div>
@@ -321,7 +278,6 @@ const isWriteup = post.data.tags.some((t) =>
   </style>
 
   <script>
-    // 1. Reading progress bar
     const progressEl = document.getElementById('reading-progress');
     const articleEl = document.getElementById('article-content');
     if (progressEl && articleEl) {
@@ -339,7 +295,6 @@ const isWriteup = post.data.tags.some((t) =>
       updateProgress();
     }
 
-    // 2. Enhance Shiki code blocks with header + exact copy button
     document.querySelectorAll<HTMLPreElement>('#article-content pre.astro-code').forEach((pre) => {
       if (pre.parentElement?.classList.contains('code-block-wrapper')) return;
       const lang = pre.getAttribute('data-language') || 'text';
@@ -363,14 +318,10 @@ const isWriteup = post.data.tags.some((t) =>
         try {
           await navigator.clipboard.writeText(code);
           copyBtn.textContent = 'Copied!';
-          setTimeout(() => {
-            copyBtn.textContent = 'Copy';
-          }, 2000);
+          setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
         } catch {
           copyBtn.textContent = 'Failed';
-          setTimeout(() => {
-            copyBtn.textContent = 'Copy';
-          }, 2000);
+          setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
         }
       });
 
@@ -381,7 +332,6 @@ const isWriteup = post.data.tags.some((t) =>
       wrapper.appendChild(pre);
     });
 
-    // 3. Wrap tables in horizontal scroll container
     document.querySelectorAll<HTMLTableElement>('#article-content table').forEach((table) => {
       if (table.parentElement?.classList.contains('table-scroll')) return;
       const wrap = document.createElement('div');
@@ -390,7 +340,6 @@ const isWriteup = post.data.tags.some((t) =>
       wrap.appendChild(table);
     });
 
-    // 4. Active TOC heading tracking
     const tocLinks = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
     if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
       const headingEls = Array.from(tocLinks)
@@ -413,7 +362,6 @@ const isWriteup = post.data.tags.some((t) =>
       headingEls.forEach((h) => observer.observe(h));
     }
 
-    // 5. Copy article URL
     const copyUrlBtn = document.getElementById('copy-article-url-btn');
     const copyUrlLabel = document.getElementById('copy-article-url-label');
     copyUrlBtn?.addEventListener('click', async () => {
@@ -428,7 +376,6 @@ const isWriteup = post.data.tags.some((t) =>
       }
     });
 
-    // 6. Image lightbox
     const lightbox = document.getElementById('image-lightbox') as HTMLDialogElement | null;
     const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
     const lightboxCaption = document.getElementById('lightbox-caption');

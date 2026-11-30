@@ -13,7 +13,6 @@ import Icon from '../../components/ui/Icon.astro';
 
 const posts = await getPublishedPosts();
 const tags = getAllTagsFromPosts(posts);
-const topTags = tags.slice(0, 5);
 const featuredCount = posts.filter((p) => p.data.featured).length;
 
 const isWriteupPost = (postTags: string[]) =>
@@ -24,7 +23,6 @@ const isWriteupPost = (postTags: string[]) =>
   );
 
 const writeupCount = posts.filter((p) => isWriteupPost(p.data.tags)).length;
-const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
 ---
 
 <BaseLayout
@@ -34,126 +32,45 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
 >
   <section class="py-12 md:py-16">
     <div class="brutal-container">
-      <!-- Editorial Masthead -->
-      <header class="mb-8 pb-8 border-b-2 border-[var(--border)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="brutal-badge brutal-badge-primary font-mono">
-              01 / WRITEUPS &amp; RESEARCH
-            </span>
-            <span class="brutal-badge font-mono">
-              {posts.length} Published · {writeupCount} CTF Writeups
-            </span>
-          </div>
-
-          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight">
+      <!-- Clean Editorial Header -->
+      <header class="mb-8 pb-6 border-b-2 border-[var(--border)] flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="font-mono text-xs uppercase tracking-wider text-[var(--primary)] font-bold">
+            01 / WRITEUPS &amp; BLOG
+          </span>
+          <h1 class="font-display font-bold text-4xl sm:text-5xl tracking-tight">
             Writeups &amp; Blog
           </h1>
-
-          <p class="text-base sm:text-lg text-[var(--muted)] max-w-2xl leading-relaxed text-justify">
-            Dokumentasi teknis seputar Digital Forensics &amp; Incident Response (DFIR), CTF writeups
-            (Pwn, Web, Crypto, Reverse), serta catatan engineering sistem dan Linux.
+          <p class="text-sm sm:text-base text-[var(--muted)] max-w-xl">
+            Catatan DFIR, CTF writeups, dan engineering sistem.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
           <a href={routeUrl('/tags')} class="brutal-button brutal-button-secondary brutal-button-sm">
-            <Icon name="hash" size={15} />
+            <Icon name="hash" size={14} />
             <span>Tags ({tags.length})</span>
           </a>
           <a href={withBase('rss.xml')} class="brutal-button brutal-button-secondary brutal-button-sm">
-            <Icon name="rss" size={15} />
+            <Icon name="rss" size={14} />
             <span>RSS</span>
-          </a>
-          <a href={routeUrl('/')} class="brutal-button brutal-button-secondary brutal-button-sm">
-            <Icon name="arrow-left" size={15} />
-            <span>Home</span>
           </a>
         </div>
       </header>
 
-      <!-- Featured Writeup Spotlight (shown on default unfiltered view) -->
-      {spotlightPost && (
-        <div id="blog-spotlight" class="mb-8 brutal-card overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
-            <div class="space-y-3">
-              <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-                <span class="brutal-badge brutal-badge-primary">SPOTLIGHT</span>
-                {isWriteupPost(spotlightPost.data.tags) && (
-                  <span class="brutal-badge brutal-badge-secondary">CTF WRITEUP</span>
-                )}
-                <span class="text-[var(--muted)]">{formatDate(spotlightPost.data.date)}</span>
-                <span class="text-[var(--muted)]">·</span>
-                <span class="text-[var(--muted)]">{estimateReadingTime(spotlightPost.body)}</span>
-              </div>
-
-              <h2 class="font-display font-bold text-2xl sm:text-3xl leading-tight">
-                <a href={routeUrl(`/blog/${spotlightPost.id}`)} class="hover:text-[var(--link)] transition-colors">
-                  {spotlightPost.data.title}
-                </a>
-              </h2>
-
-              <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed text-justify">
-                {spotlightPost.data.summary}
-              </p>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-[var(--border)]">
-              <div class="flex flex-wrap gap-1.5">
-                {spotlightPost.data.tags.slice(0, 4).map((tag) => (
-                  <a
-                    href={routeUrl(`/blog/?tag=${encodeURIComponent(normalizeTagKey(tag))}`)}
-                    data-tag-chip={normalizeTagKey(tag)}
-                    class="brutal-badge hover:bg-[var(--secondary)]"
-                  >
-                    #{tag}
-                  </a>
-                ))}
-              </div>
-              <a href={routeUrl(`/blog/${spotlightPost.id}`)} class="brutal-button brutal-button-sm">
-                <span>Read Writeup</span>
-                <Icon name="arrow-right" size={14} />
-              </a>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 border-t-2 lg:border-t-0 lg:border-l-2 border-[var(--border)] bg-[var(--surface-alt)] flex items-center justify-center min-h-[200px]">
-            {spotlightPost.data.image ? (
-              <a href={routeUrl(`/blog/${spotlightPost.id}`)} class="block w-full h-full">
-                <img
-                  src={withBase(spotlightPost.data.image)}
-                  alt={spotlightPost.data.title}
-                  class="w-full h-full max-h-[300px] lg:max-h-none object-cover block"
-                />
-              </a>
-            ) : (
-              <div class="p-8 text-center space-y-2">
-                <span class="font-mono text-xs uppercase tracking-widest text-[var(--muted)] block">
-                  Featured Technical Log
-                </span>
-                <p class="font-display font-bold text-xl text-[var(--foreground)]">
-                  MDX · Shiki · KaTeX Ready
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      <!-- Filter & Search Console -->
-      <div class="brutal-card-alt p-4 sm:p-5 mb-8 space-y-4">
-        <div class="flex flex-col md:flex-row gap-3">
-          <div class="relative flex-1">
-            <label for="blog-search-input" class="sr-only">Search writeups and articles</label>
+      <!-- Compact Filter Bar -->
+      <div class="mb-6 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="flex-1">
+            <label for="blog-search-input" class="sr-only">Search writeups</label>
             <input
               id="blog-search-input"
               type="search"
-              placeholder="Search writeups, challenges, tools, or tags..."
+              placeholder="Search title, summary, or tag..."
               class="brutal-input"
             />
           </div>
-
-          <div class="md:w-60">
+          <div class="sm:w-52">
             <label for="blog-tag-select" class="sr-only">Filter by tag</label>
             <select id="blog-tag-select" class="brutal-input cursor-pointer">
               <option value="">All Topics ({tags.length})</option>
@@ -166,51 +83,27 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t-2 border-[var(--border)]">
-          <div class="inline-flex flex-wrap gap-2" role="tablist" aria-label="Filter articles by collection">
-            <button
-              type="button"
-              role="tab"
-              data-tab-btn="all"
-              aria-selected="true"
-              class="tab-btn brutal-button brutal-button-sm"
-            >
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex flex-wrap gap-2" role="tablist" aria-label="Filter articles">
+            <button type="button" role="tab" data-tab-btn="all" aria-selected="true" class="tab-btn brutal-button brutal-button-sm">
               All ({posts.length})
             </button>
-            <button
-              type="button"
-              role="tab"
-              data-tab-btn="writeups"
-              aria-selected="false"
-              class="tab-btn brutal-button brutal-button-secondary brutal-button-sm"
-            >
-              CTF Writeups ({writeupCount})
+            <button type="button" role="tab" data-tab-btn="writeups" aria-selected="false" class="tab-btn brutal-button brutal-button-secondary brutal-button-sm">
+              Writeups ({writeupCount})
             </button>
-            <button
-              type="button"
-              role="tab"
-              data-tab-btn="featured"
-              aria-selected="false"
-              class="tab-btn brutal-button brutal-button-secondary brutal-button-sm"
-            >
+            <button type="button" role="tab" data-tab-btn="featured" aria-selected="false" class="tab-btn brutal-button brutal-button-secondary brutal-button-sm">
               Featured ({featuredCount})
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5">
-            {topTags.map((t) => (
-              <a
-                href={routeUrl(`/blog/?tag=${encodeURIComponent(t.key)}`)}
-                data-tag-chip={t.key}
-                class="brutal-badge hover:bg-[var(--secondary)] font-mono"
-              >
-                #{t.label}
-              </a>
-            ))}
+          <div class="flex items-center gap-3">
+            <p id="blog-results-info" aria-live="polite" class="font-mono text-xs text-[var(--muted)]">
+              {posts.length} articles
+            </p>
             <button
               type="button"
               id="blog-clear-filters"
-              class="hidden brutal-button brutal-button-secondary brutal-button-sm text-[var(--error)] ml-1"
+              class="hidden brutal-button brutal-button-secondary brutal-button-sm text-[var(--error)]"
             >
               <Icon name="x" size={14} />
               <span>Reset</span>
@@ -219,21 +112,14 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
         </div>
       </div>
 
-      <!-- Results Summary -->
-      <div class="flex items-center justify-between gap-4 mb-5 font-mono text-xs sm:text-sm text-[var(--muted)]">
-        <p id="blog-results-info" aria-live="polite">
-          Showing {posts.length} of {posts.length} articles
-        </p>
-      </div>
-
-      <!-- Editorial Writeups & Blog Feed -->
+      <!-- Clean Writeups Feed -->
       <div id="blog-posts-grid" class="space-y-4">
         {posts.map((post, idx) => {
           const normalizedTags = post.data.tags.map(normalizeTagKey);
           const isWriteup = isWriteupPost(post.data.tags);
           return (
             <article
-              class="blog-post-card brutal-card brutal-card-interactive overflow-hidden"
+              class="blog-post-card brutal-card brutal-card-interactive p-5 sm:p-6 flex flex-col md:flex-row gap-5 justify-between"
               data-slug={post.id}
               data-title={post.data.title.toLowerCase()}
               data-summary={post.data.summary.toLowerCase()}
@@ -242,74 +128,57 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
               data-writeup={isWriteup ? 'true' : 'false'}
               data-index={idx}
             >
-              <div class="p-5 sm:p-6 flex flex-col md:flex-row gap-5 justify-between items-stretch">
-                {post.data.image && (
-                  <a
-                    href={routeUrl(`/blog/${post.id}`)}
-                    class="md:w-48 shrink-0 border-2 border-[var(--border)] rounded-[var(--radius-sm)] overflow-hidden bg-[var(--surface-alt)] block"
-                  >
-                    <img
-                      src={withBase(post.data.image)}
-                      alt={post.data.title}
-                      loading="lazy"
-                      class="w-full h-40 md:h-full object-cover block"
-                    />
-                  </a>
-                )}
+              {post.data.image && (
+                <a
+                  href={routeUrl(`/blog/${post.id}`)}
+                  class="md:w-44 shrink-0 border-2 border-[var(--border)] rounded-[var(--radius-sm)] overflow-hidden bg-[var(--surface-alt)] block"
+                >
+                  <img
+                    src={withBase(post.data.image)}
+                    alt={post.data.title}
+                    loading="lazy"
+                    class="w-full h-36 md:h-full object-cover block"
+                  />
+                </a>
+              )}
 
-                <div class="flex-1 min-w-0 flex flex-col justify-between gap-3">
-                  <div class="space-y-2">
-                    <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--muted)]">
-                      <span class="font-bold text-[var(--link)]">
-                        #{String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span>·</span>
-                      <span>{formatDate(post.data.date)}</span>
-                      <span>·</span>
-                      <span>{estimateReadingTime(post.body)}</span>
-                      {isWriteup && (
-                        <span class="brutal-badge brutal-badge-secondary">WRITEUP</span>
-                      )}
-                      {post.data.featured && (
-                        <span class="brutal-badge brutal-badge-primary">FEATURED</span>
-                      )}
-                    </div>
-
-                    <h2 class="font-display font-bold text-xl sm:text-2xl leading-snug">
-                      <a href={routeUrl(`/blog/${post.id}`)} class="hover:text-[var(--link)] transition-colors">
-                        {post.data.title}
-                      </a>
-                    </h2>
-
-                    <p class="text-sm sm:text-base text-[var(--muted)] line-clamp-2 leading-relaxed">
-                      {post.data.summary}
-                    </p>
+              <div class="flex-1 min-w-0 flex flex-col justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--muted)]">
+                    <span>{formatDate(post.data.date)}</span>
+                    <span>·</span>
+                    <span>{estimateReadingTime(post.body)}</span>
+                    {post.data.featured ? (
+                      <span class="brutal-badge brutal-badge-primary">FEATURED</span>
+                    ) : isWriteup ? (
+                      <span class="brutal-badge brutal-badge-secondary">WRITEUP</span>
+                    ) : null}
                   </div>
 
-                  <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)]/25">
-                    <div class="flex flex-wrap gap-1.5">
-                      {post.data.tags.map((tag) => {
-                        const key = normalizeTagKey(tag);
-                        return (
-                          <a
-                            href={routeUrl(`/blog/?tag=${encodeURIComponent(key)}`)}
-                            data-tag-chip={key}
-                            class="brutal-badge hover:bg-[var(--secondary)]"
-                          >
-                            #{tag}
-                          </a>
-                        );
-                      })}
-                    </div>
-
-                    <a
-                      href={routeUrl(`/blog/${post.id}`)}
-                      class="brutal-link font-mono text-xs uppercase tracking-wider inline-flex items-center gap-1 shrink-0"
-                    >
-                      <span>Read</span>
-                      <Icon name="arrow-right" size={14} />
+                  <h2 class="font-display font-bold text-xl sm:text-2xl leading-snug">
+                    <a href={routeUrl(`/blog/${post.id}`)} class="hover:text-[var(--link)] transition-colors">
+                      {post.data.title}
                     </a>
-                  </div>
+                  </h2>
+
+                  <p class="text-sm text-[var(--muted)] line-clamp-2 leading-relaxed">
+                    {post.data.summary}
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  {post.data.tags.slice(0, 3).map((tag) => {
+                    const key = normalizeTagKey(tag);
+                    return (
+                      <a
+                        href={routeUrl(`/blog/?tag=${encodeURIComponent(key)}`)}
+                        data-tag-chip={key}
+                        class="brutal-badge hover:bg-[var(--secondary)]"
+                      >
+                        #{tag}
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
             </article>
@@ -319,12 +188,9 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
 
       <!-- Empty State -->
       <div id="blog-empty-state" class="hidden brutal-card p-10 text-center space-y-4 my-8">
-        <h2 class="font-display font-bold text-2xl">No matching writeups found</h2>
-        <p class="text-[var(--muted)] max-w-md mx-auto">
-          Try clearing your search query, switching tabs, or selecting another topic.
-        </p>
-        <button type="button" id="blog-empty-clear" class="brutal-button">
-          Reset All Filters
+        <h2 class="font-display font-bold text-xl">No matching writeups found</h2>
+        <button type="button" id="blog-empty-clear" class="brutal-button brutal-button-sm">
+          Reset Filters
         </button>
       </div>
 
@@ -332,7 +198,7 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
       <nav
         id="blog-pagination"
         aria-label="Blog pagination"
-        class="hidden mt-10 flex flex-wrap items-center justify-center gap-2"
+        class="hidden mt-8 flex flex-wrap items-center justify-center gap-2"
       ></nav>
     </div>
   </section>
@@ -344,19 +210,13 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
       const tabButtons = document.querySelectorAll('[data-tab-btn]');
       const clearBtn = document.getElementById('blog-clear-filters');
       const emptyClearBtn = document.getElementById('blog-empty-clear');
-      const spotlightEl = document.getElementById('blog-spotlight');
       const resultsInfo = document.getElementById('blog-results-info');
       const grid = document.getElementById('blog-posts-grid');
       const emptyState = document.getElementById('blog-empty-state');
       const paginationEl = document.getElementById('blog-pagination');
       const cards = Array.from(document.querySelectorAll('.blog-post-card'));
 
-      let state = {
-        q: '',
-        tab: 'all',
-        tag: '',
-        page: 1,
-      };
+      let state = { q: '', tab: 'all', tag: '', page: 1 };
 
       function readParams() {
         const params = new URLSearchParams(window.location.search);
@@ -383,12 +243,8 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
       }
 
       function render() {
-        if (searchInput && searchInput.value !== state.q) {
-          searchInput.value = state.q;
-        }
-        if (tagSelect) {
-          tagSelect.value = state.tag;
-        }
+        if (searchInput && searchInput.value !== state.q) searchInput.value = state.q;
+        if (tagSelect) tagSelect.value = state.tag;
 
         tabButtons.forEach((btn) => {
           const isCurrent = btn.getAttribute('data-tab-btn') === state.tab;
@@ -398,16 +254,11 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
 
         const hasFilters = Boolean(state.q.trim() || state.tab !== 'all' || state.tag);
         clearBtn?.classList.toggle('hidden', !hasFilters);
-        spotlightEl?.classList.toggle('hidden', hasFilters || state.page > 1);
 
         const query = state.q.trim().toLowerCase();
         const matching = cards.filter((card) => {
-          if (state.tab === 'featured' && card.getAttribute('data-featured') !== 'true') {
-            return false;
-          }
-          if (state.tab === 'writeups' && card.getAttribute('data-writeup') !== 'true') {
-            return false;
-          }
+          if (state.tab === 'featured' && card.getAttribute('data-featured') !== 'true') return false;
+          if (state.tab === 'writeups' && card.getAttribute('data-writeup') !== 'true') return false;
           if (state.tag) {
             const cardTags = (card.getAttribute('data-tags') || '').split(',');
             if (!cardTags.includes(state.tag)) return false;
@@ -416,9 +267,7 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
             const title = card.getAttribute('data-title') || '';
             const summary = card.getAttribute('data-summary') || '';
             const cardTags = card.getAttribute('data-tags') || '';
-            if (!title.includes(query) && !summary.includes(query) && !cardTags.includes(query)) {
-              return false;
-            }
+            if (!title.includes(query) && !summary.includes(query) && !cardTags.includes(query)) return false;
           }
           return true;
         });
@@ -434,9 +283,7 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
         const start = (clampedPage - 1) * PAGE_SIZE;
         const visibleSet = new Set(matching.slice(start, start + PAGE_SIZE));
 
-        cards.forEach((card) => {
-          card.classList.toggle('hidden', !visibleSet.has(card));
-        });
+        cards.forEach((card) => card.classList.toggle('hidden', !visibleSet.has(card)));
 
         const showEmpty = totalPosts === 0;
         grid?.classList.toggle('hidden', showEmpty);
@@ -444,11 +291,9 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
 
         if (resultsInfo) {
           const showingCount = visibleSet.size;
-          const tagNote = state.tag ? ` in #${state.tag}` : '';
-          const pageNote = totalPages > 1 ? ` (Page ${clampedPage} of ${totalPages})` : '';
-          resultsInfo.textContent = `Showing ${showingCount} of ${totalPosts} ${
-            totalPosts === 1 ? 'article' : 'articles'
-          }${tagNote}${pageNote}`;
+          const tagNote = state.tag ? ` · #${state.tag}` : '';
+          const pageNote = totalPages > 1 ? ` · Page ${clampedPage}/${totalPages}` : '';
+          resultsInfo.textContent = `${showingCount} / ${totalPosts} articles${tagNote}${pageNote}`;
         }
 
         if (paginationEl) {
@@ -457,7 +302,6 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
             paginationEl.classList.add('hidden');
           } else {
             paginationEl.classList.remove('hidden');
-
             const makeBtn = (label, targetPage, disabled, active) => {
               const btn = document.createElement('button');
               btn.type = 'button';
@@ -494,7 +338,7 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
           state.page = 1;
           writeParams();
           render();
-        }, 250);
+        }, 200);
       });
 
       tagSelect?.addEventListener('change', () => {
@@ -506,8 +350,7 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
 
       tabButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const nextTab = btn.getAttribute('data-tab-btn') || 'all';
-          state.tab = nextTab;
+          state.tab = btn.getAttribute('data-tab-btn') || 'all';
           state.page = 1;
           writeParams();
           render();
@@ -517,8 +360,7 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
       document.querySelectorAll('[data-tag-chip]').forEach((chip) => {
         chip.addEventListener('click', (e) => {
           e.preventDefault();
-          const key = chip.getAttribute('data-tag-chip') || '';
-          state.tag = key;
+          state.tag = chip.getAttribute('data-tag-chip') || '';
           state.page = 1;
           writeParams();
           render();
@@ -533,7 +375,6 @@ const spotlightPost = posts.find((p) => p.data.featured) ?? posts[0];
 
       clearBtn?.addEventListener('click', resetAll);
       emptyClearBtn?.addEventListener('click', resetAll);
-
       window.addEventListener('popstate', () => {
         readParams();
         render();

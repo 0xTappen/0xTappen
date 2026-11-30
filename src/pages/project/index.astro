@@ -19,37 +19,27 @@ const counts = {
 >
   <section class="py-12 md:py-16">
     <div class="brutal-container">
-      <!-- Editorial Masthead -->
-      <header class="mb-8 pb-8 border-b-2 border-[var(--border)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="brutal-badge brutal-badge-primary font-mono">
-              03 / REPOSITORY ARCHIVE
-            </span>
-            <span class="brutal-badge font-mono">
-              {PROJECTS.length} Projects
-            </span>
-          </div>
-
-          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight">
+      <header class="mb-8 pb-6 border-b-2 border-[var(--border)] flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="font-mono text-xs uppercase tracking-wider text-[var(--primary)] font-bold">
+            03 / REPOSITORY ARCHIVE
+          </span>
+          <h1 class="font-display font-bold text-4xl sm:text-5xl tracking-tight">
             All Projects
           </h1>
-
-          <p class="text-base sm:text-lg text-[var(--muted)] max-w-2xl leading-relaxed text-justify">
-            Arsip repository dari GitHub <code class="font-mono text-sm">0xTappen</code>: aplikasi
-            full-stack (Laravel, Next.js, Express, Flutter) hingga tooling DFIR &amp; CTF.
+          <p class="text-sm sm:text-base text-[var(--muted)] max-w-xl">
+            {PROJECTS.length} repository terpilih dari GitHub <code class="font-mono text-xs">0xTappen</code>.
           </p>
         </div>
 
         <a href={routeUrl('/')} class="brutal-button brutal-button-secondary brutal-button-sm shrink-0">
-          <Icon name="arrow-left" size={15} />
+          <Icon name="arrow-left" size={14} />
           <span>Home</span>
         </a>
       </header>
 
-      <!-- Filter Bar -->
-      <div class="brutal-card-alt p-4 mb-8 flex flex-wrap items-center justify-between gap-3">
-        <div class="inline-flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div class="inline-flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
           <button type="button" role="tab" data-proj-tab="all" aria-selected="true" class="proj-tab brutal-button brutal-button-sm">
             All ({counts.all})
           </button>
@@ -60,7 +50,7 @@ const counts = {
             Web ({counts.web})
           </button>
           <button type="button" role="tab" data-proj-tab="security" aria-selected="false" class="proj-tab brutal-button brutal-button-secondary brutal-button-sm">
-            Security &amp; CTF ({counts.security})
+            Security ({counts.security})
           </button>
         </div>
         <span id="proj-count-info" class="font-mono text-xs text-[var(--muted)]">
@@ -68,41 +58,33 @@ const counts = {
         </span>
       </div>
 
-      <!-- Projects Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {PROJECTS.map((project, idx) => (
+        {PROJECTS.map((project) => (
           <article
             class="project-item-card brutal-card brutal-card-interactive p-6 flex flex-col justify-between gap-4"
             data-category={project.category}
           >
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-3 pb-3 border-b-2 border-[var(--border)]">
-                <span class="font-mono text-xl font-bold text-[var(--link)]">
-                  #{String(idx + 1).padStart(2, '0')}
-                </span>
-                <div class="flex flex-wrap justify-end gap-1.5">
-                  {project.tags.map((tag) => (
-                    <span class="brutal-badge">{tag}</span>
-                  ))}
-                </div>
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                {project.tags.slice(0, 3).map((tag) => (
+                  <span class="brutal-badge">{tag}</span>
+                ))}
               </div>
-
-              <h2 class="font-display font-bold text-2xl leading-snug">{project.title}</h2>
-              <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed text-justify">
+              <h2 class="font-display font-bold text-xl sm:text-2xl leading-snug">{project.title}</h2>
+              <p class="text-sm text-[var(--muted)] leading-relaxed text-justify">
                 {project.description}
               </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-[var(--border)]/25">
+            <div class="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="brutal-button brutal-button-secondary brutal-button-sm"
               >
-                <Icon name="github" size={15} />
-                <span>Repository</span>
-                <Icon name="external-link" size={13} />
+                <Icon name="github" size={14} />
+                <span>GitHub</span>
               </a>
               {project.demo && (
                 <a
@@ -111,7 +93,7 @@ const counts = {
                   rel="noopener noreferrer"
                   class="brutal-button brutal-button-sm"
                 >
-                  <span>Live Demo</span>
+                  <span>Demo</span>
                   <Icon name="external-link" size={13} />
                 </a>
               )}

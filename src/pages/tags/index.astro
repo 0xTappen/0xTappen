@@ -6,7 +6,6 @@ import Icon from '../../components/ui/Icon.astro';
 
 const posts = await getPublishedPosts();
 const allTags = getAllTagsFromPosts(posts);
-const topTags = allTags.slice(0, 6);
 ---
 
 <BaseLayout
@@ -16,126 +15,57 @@ const topTags = allTags.slice(0, 6);
 >
   <section class="py-12 md:py-16">
     <div class="brutal-container">
-      <!-- Editorial Masthead -->
-      <header class="mb-8 pb-8 border-b-2 border-[var(--border)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="brutal-badge brutal-badge-primary font-mono">
-              02 / TOPIC INDEX
-            </span>
-            <span class="brutal-badge font-mono">
-              {allTags.length} Topics · {posts.length} Writeups
-            </span>
-          </div>
-
-          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight">
+      <header class="mb-8 pb-6 border-b-2 border-[var(--border)] flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="font-mono text-xs uppercase tracking-wider text-[var(--primary)] font-bold">
+            02 / TOPIC INDEX
+          </span>
+          <h1 class="font-display font-bold text-4xl sm:text-5xl tracking-tight">
             Topics &amp; Tags
           </h1>
-
-          <p class="text-base sm:text-lg text-[var(--muted)] max-w-2xl leading-relaxed text-justify">
-            Indeks topik untuk menelusuri writeup CTF, catatan DFIR, eksploitasi biner, web security,
-            dan referensi sistem Linux.
+          <p class="text-sm sm:text-base text-[var(--muted)] max-w-xl">
+            {allTags.length} topik dari {posts.length} writeup &amp; artikel.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <a href={routeUrl('/blog')} class="brutal-button brutal-button-secondary brutal-button-sm">
-            <Icon name="arrow-left" size={15} />
-            <span>Writeups &amp; Blog</span>
-          </a>
-        </div>
+        <a href={routeUrl('/blog')} class="brutal-button brutal-button-secondary brutal-button-sm shrink-0">
+          <Icon name="arrow-left" size={14} />
+          <span>Writeups</span>
+        </a>
       </header>
 
-      <!-- Search + Quick Top Tags -->
-      <div class="brutal-card-alt p-4 sm:p-5 mb-8 space-y-4">
-        <div class="max-w-md">
-          <label for="tags-search-input" class="sr-only">Search topics</label>
-          <input
-            id="tags-search-input"
-            type="search"
-            placeholder="Filter topics (e.g. pwn, ctf, linux)..."
-            class="brutal-input"
-          />
-        </div>
-
-        {topTags.length > 0 && (
-          <div id="top-tags-section" class="flex flex-wrap items-center gap-2 pt-3 border-t-2 border-[var(--border)]">
-            <span class="font-mono text-xs uppercase tracking-wider text-[var(--muted)] mr-1">
-              Popular:
-            </span>
-            {topTags.map((t) => (
-              <a
-                href={routeUrl(`/blog/?tag=${encodeURIComponent(t.key)}`)}
-                class="brutal-badge brutal-badge-secondary hover:bg-[var(--primary)] hover:text-[var(--on-primary)] transition-colors font-mono"
-              >
-                #{t.label} ({t.count})
-              </a>
-            ))}
-          </div>
-        )}
+      <div class="max-w-md mb-6">
+        <label for="tags-search-input" class="sr-only">Search topics</label>
+        <input
+          id="tags-search-input"
+          type="search"
+          placeholder="Filter topics (e.g. pwn, ctf, linux)..."
+          class="brutal-input"
+        />
       </div>
 
-      <!-- All Tags Directory -->
-      <div>
-        <div class="flex items-center justify-between mb-5 font-mono text-xs sm:text-sm text-[var(--muted)]">
-          <p id="all-tags-heading">
-            Showing {allTags.length} topics
-          </p>
-        </div>
+      <div id="tags-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {allTags.map((t) => (
+          <a
+            href={routeUrl(`/blog/?tag=${encodeURIComponent(t.key)}`)}
+            class="tag-card brutal-card brutal-card-interactive p-5 flex items-center justify-between gap-3"
+            data-tag-label={t.label.toLowerCase()}
+            data-tag-key={t.key}
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <Icon name="hash" size={16} />
+              <span class="font-display font-bold text-lg truncate">{t.label}</span>
+            </div>
+            <span class="brutal-badge font-mono shrink-0">{t.count}</span>
+          </a>
+        ))}
+      </div>
 
-        <div id="tags-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {allTags.map((t) => (
-            <article
-              class="tag-card brutal-card brutal-card-interactive p-5 flex flex-col justify-between gap-4"
-              data-tag-label={t.label.toLowerCase()}
-              data-tag-key={t.key}
-            >
-              <div>
-                <div class="flex items-center justify-between gap-3 pb-3 border-b-2 border-[var(--border)]">
-                  <a
-                    href={routeUrl(`/blog/?tag=${encodeURIComponent(t.key)}`)}
-                    class="font-display font-bold text-xl hover:text-[var(--link)] flex items-center gap-1.5"
-                  >
-                    <Icon name="hash" size={17} />
-                    <span>{t.label}</span>
-                  </a>
-                  <span class="brutal-badge font-mono">
-                    {t.count}
-                  </span>
-                </div>
-
-                <ul class="mt-3 space-y-2">
-                  {t.posts.slice(0, 3).map((post) => (
-                    <li class="text-sm">
-                      <a
-                        href={routeUrl(`/blog/${post.id}`)}
-                        class="text-[var(--muted)] hover:text-[var(--link)] line-clamp-1 block"
-                      >
-                        → {post.data.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <a
-                href={routeUrl(`/blog/?tag=${encodeURIComponent(t.key)}`)}
-                class="brutal-link font-mono text-xs uppercase tracking-wider inline-flex items-center gap-1 pt-2 border-t border-[var(--border)]/25"
-              >
-                <span>Open {t.label}</span>
-                <Icon name="arrow-right" size={14} />
-              </a>
-            </article>
-          ))}
-        </div>
-
-        <div id="tags-empty-state" class="hidden brutal-card p-10 text-center space-y-4 my-8">
-          <h2 class="font-display font-bold text-xl">No matching topics</h2>
-          <p class="text-[var(--muted)]">Try another keyword or reset the search input.</p>
-          <button type="button" id="tags-clear-btn" class="brutal-button brutal-button-sm">
-            Reset Search
-          </button>
-        </div>
+      <div id="tags-empty-state" class="hidden brutal-card p-8 text-center space-y-3 my-8">
+        <p class="font-display font-bold text-lg">No matching topics</p>
+        <button type="button" id="tags-clear-btn" class="brutal-button brutal-button-sm">
+          Reset Search
+        </button>
       </div>
     </div>
   </section>
@@ -143,8 +73,6 @@ const topTags = allTags.slice(0, 6);
   <script>
     const input = document.getElementById('tags-search-input') as HTMLInputElement | null;
     const cards = Array.from(document.querySelectorAll<HTMLElement>('.tag-card'));
-    const topSection = document.getElementById('top-tags-section');
-    const heading = document.getElementById('all-tags-heading');
     const grid = document.getElementById('tags-grid');
     const emptyState = document.getElementById('tags-empty-state');
     const clearBtn = document.getElementById('tags-clear-btn');
@@ -161,12 +89,8 @@ const topTags = allTags.slice(0, 6);
         if (match) visible++;
       });
 
-      topSection?.classList.toggle('hidden', Boolean(q));
       grid?.classList.toggle('hidden', visible === 0);
       emptyState?.classList.toggle('hidden', visible > 0);
-      if (heading) {
-        heading.textContent = q ? `Found ${visible} matching topics` : `Showing ${cards.length} topics`;
-      }
     }
 
     input?.addEventListener('input', filterTags);
