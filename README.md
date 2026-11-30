@@ -1,102 +1,34 @@
-# Erwin Wijaya (`0xTappen`) — Portfolio V2
+# 0xTappen.github.io
 
-Personal portfolio and technical CTF/security publication built with **Astro**, **TypeScript**, **Tailwind CSS v4**, and **MDX**, designed in **Adaptive Editorial Neo-Brutalism** (Warm Cream `#FFF5E6`, Charcoal `#181818`, Vibrant Orange `#FF6B35`).
+Personal portfolio, DFIR notes, and CTF writeups built with [Astro](https://astro.build), Tailwind CSS, TypeScript, and MDX.
 
-## Tech Stack
-
-- **Framework:** Astro 5 (static output)
-- **Language:** TypeScript (strict)
-- **Styling:** Tailwind CSS v4 + CSS custom properties (`src/styles/tokens.css`)
-- **Content:** Astro Content Collections + MDX (`remark-gfm`, `remark-math`, `rehype-katex`, Shiki dual-theme)
-- **Typography:** Self-hosted `@fontsource/space-grotesk`, `@fontsource/plus-jakarta-sans`, `@fontsource/jetbrains-mono`
-- **Search:** Build-time `/search-index.json` + Fuse.js Command Palette (`Ctrl/Cmd + K`)
-- **Deployment:** GitHub Actions → GitHub Pages
-
-## Prerequisites
-
-- **Node.js:** 22 LTS (or >= 20)
-- **npm:** 10+
-
-## Local Development
-
-```bash
-npm ci
-npm run dev
-```
-
-## Verification & Build Commands
-
-```bash
-npm run check             # Astro + TypeScript diagnostics
-npm run test              # Unit tests (node --test)
-npm run verify:migration  # Verify parity against migration-manifest.json
-npm run build             # Build static site into dist/
-npm run verify:build      # Validate dist/ routes, feeds, assets, and domains
-npm run preview           # Preview built dist/ locally
-```
-
-To test a root base path (`/`) locally:
-
-```bash
-SITE_BASE=/ npm run build
-```
+Live at: [https://0xtappen.github.io/](https://0xtappen.github.io/)
 
 ## Project Structure
 
 ```text
-├── .github/workflows/deploy.yml   # GitHub Pages CI/CD workflow
-├── public/                        # Favicons, logo, avatar, and blog post images
-├── scripts/                       # Audit, migration parity, and dist verification scripts
+├── public/               # Static assets (images, favicons, logos)
 ├── src/
-│   ├── components/                # Layout (Navbar, Footer, ThemeToggle) & shared UI
-│   ├── content/blog/[slug]/       # MDX articles (blog.mdx)
-│   ├── data/portfolio.ts          # Single source of truth for profile, skills, projects, experience
-│   ├── layouts/                   # BaseLayout & ArticleLayout
-│   ├── lib/                       # Blog queries, base-aware URL helpers, SEO JSON-LD
-│   ├── pages/                     # Static routes, RSS, sitemap, robots, 404, search index
-│   ├── scripts/                   # Theme, navigation, and command palette scripts
-│   ├── sections/                  # Homepage editorial sections
-│   └── styles/                    # Design tokens, global styles, and article prose styles
-├── tests/                         # Automated tests
-├── astro.config.mjs               # Site URL, base path, MDX, Shiki, and Tailwind config
-└── migration-manifest.json        # Pinned legacy baseline manifest
+│   ├── components/       # UI, layout, and MDX components
+│   ├── content/blog/     # MDX writeups and articles
+│   ├── data/             # Portfolio profile, projects, and awards
+│   ├── layouts/          # Base and article layouts
+│   ├── pages/            # Routes, RSS feed, and search index
+│   ├── sections/         # Homepage sections
+│   └── styles/           # Global and prose styles
+└── astro.config.mjs
 ```
 
-## Editing Content
+## Commands
 
-### Profile, Skills, Projects, Experience
+| Command | Action |
+| :--- | :--- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Start local dev server at `localhost:4321` |
+| `npm run build` | Build production static site to `./dist/` |
+| `npm run preview` | Preview production build locally |
+| `npm run check` | Run Astro and TypeScript checks |
 
-Edit `src/data/portfolio.ts`. All homepage sections, footer links, and SEO metadata read from this file.
+## Writing Posts
 
-### Adding a Blog Post
-
-1. Create a folder `src/content/blog/<your-slug>/blog.mdx`.
-2. Add frontmatter:
-
-```yaml
----
-title: "Post Title"
-date: 2026-01-15
-tags: ["ctf", "web", "writeup"]
-summary: "Concise summary of the article."
-image: "/blog/your-folder/cover.png" # optional, stored under public/
-author: "Erwin Wijaya"               # optional
-draft: false                         # set true to exclude from production build
-featured: false                      # set true to show in Featured tab
----
-```
-
-3. Run `npm run check && npm run build`.
-
-## GitHub Pages Deployment
-
-The included `.github/workflows/deploy.yml` builds and deploys `dist/` to GitHub Pages on pushes to `main` or manual dispatch.
-
-1. In your GitHub repository, go to **Settings → Pages**.
-2. Set **Source** to **GitHub Actions**.
-3. The workflow automatically uses `actions/configure-pages` to inject `SITE_URL` and `SITE_BASE` (defaulting to `https://0xtappen.github.io/0xTappen/` for repository `0xTappen/0xTappen`, or `/` if deployed to `0xTappen.github.io`).
-
-## Troubleshooting
-
-- **Broken images or CSS on subpath:** Always wrap internal routes with `routeUrl()` and public asset paths with `withBase()` from `src/lib/urls.ts`.
-- **404 on GitHub Pages:** Ensure `trailingSlash: 'always'` is preserved in `astro.config.mjs` and `404.astro` builds `dist/404.html`.
+Add a new folder under `src/content/blog/<slug>/blog.mdx` with frontmatter (`title`, `date`, `tags`, `summary`) and optional `featured` / `draft` flags.
