@@ -48,12 +48,12 @@ jobs:
       - name: Build static site
         env:
           SITE_URL: ${{ steps.pages.outputs.origin || 'https://0xtappen.github.io' }}
-          SITE_BASE: ${{ steps.pages.outputs.base_path || '/0xTappen/' }}
+          SITE_BASE: ${{ steps.pages.outputs.base_path || '/' }}
         run: npm run build
 
       - name: Verify built output
         env:
-          SITE_BASE: ${{ steps.pages.outputs.base_path || '/0xTappen/' }}
+          SITE_BASE: ${{ steps.pages.outputs.base_path || '/' }}
         run: npm run verify:build
 
       - name: Upload Pages artifact

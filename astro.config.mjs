@@ -7,7 +7,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
 const site = process.env.SITE_URL || 'https://0xtappen.github.io';
-const rawBase = process.env.SITE_BASE || '/0xTappen/';
+const rawBase = process.env.SITE_BASE || '/';
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
 export default defineConfig({
